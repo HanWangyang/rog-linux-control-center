@@ -8,11 +8,11 @@
 <p align="center">在 Linux 上调整键盘和灯带、编排背盖点阵，决定合盖后电脑怎么运行。</p>
 
 <p align="center">
-  <a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1"><img alt="Preview 1.24.3" src="https://img.shields.io/badge/Preview-1.24.3-dc3450?style=flat" /></a>
-  <a href="docs/INSTALL.zh-CN.md"><img alt="Board G835LW" src="https://img.shields.io/badge/Board-G835LW-6256ba?style=flat" /></a>
-  <a href="docs/INSTALL.zh-CN.md"><img alt="Ubuntu 24.04 LTS" src="https://img.shields.io/badge/Ubuntu-24.04_LTS-d3542b?style=flat" /></a>
-  <a href="docs/INSTALL.zh-CN.md"><img alt="Desktop GNOME" src="https://img.shields.io/badge/Desktop-GNOME-306cb4?style=flat" /></a>
-  <a href="LICENSE"><img alt="License GPLv3 only" src="https://img.shields.io/badge/License-GPLv3_only-167967?style=flat" /></a>
+  <a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1"><img alt="Preview 1.24.3" src="docs/badges/preview.svg" /></a>
+  <a href="docs/INSTALL.zh-CN.md"><img alt="Board G835LW" src="docs/badges/board.svg" /></a>
+  <a href="docs/INSTALL.zh-CN.md"><img alt="Ubuntu 24.04 LTS" src="docs/badges/ubuntu.svg" /></a>
+  <a href="docs/INSTALL.zh-CN.md"><img alt="Desktop GNOME" src="docs/badges/desktop.svg" /></a>
+  <a href="LICENSE"><img alt="License GPLv3 only" src="docs/badges/license.svg" /></a>
 </p>
 
 <p align="center"><a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1"><strong>下载预发布版</strong></a>　·　<a href="docs/INSTALL.zh-CN.md"><strong>安装指南</strong></a>　·　<a href="docs/GUIDE.md"><strong>使用手册</strong></a>　·　<a href="CHANGELOG.md"><strong>更新记录</strong></a></p>

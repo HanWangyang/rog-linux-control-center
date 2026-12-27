@@ -3,7 +3,7 @@ version = 1
 # Keep the files authenticated by existing installations byte-for-byte stable.
 [[annotations]]
 path = [
-  "src/*.py", "src/*.css", "*.md", "docs/*.md", "src/*.sh", ".gitignore", "src/index.html", "src/rog.svg",
+  "src/*.py", "src/*.css", "*.md", "docs/*.md", "docs/badges/*.svg", "src/*.sh", ".gitignore", "src/index.html", "src/rog.svg",
   "packaging/*", "tests/*.py", "tools/*.py", ".github/VULNERABILITY_REPORT.yml",
   "src/art.js", "src/bands.js", "src/deck.js", "src/dials.js", "src/firmware.js", "src/gravity.js",
   "src/guide.js", "src/locale.js", "src/pixels.js", "src/power.js", "src/queue.js", "src/scenes.js",
@@ -19,7 +19,7 @@ SPDX-License-Identifier = "MPL-2.0"
 
 [[annotations]]
 path = ["src/pixel-font.js", "src/PIXEL-FONTS-OFL.txt"]
-SPDX-FileCopyrightText = "src/2022 TakWolf and the contributors listed in src/PIXEL-FONTS-OFL.txt"
+SPDX-FileCopyrightText = "2022 TakWolf and the contributors listed in src/PIXEL-FONTS-OFL.txt"
 SPDX-License-Identifier = "OFL-1.1"
 
 

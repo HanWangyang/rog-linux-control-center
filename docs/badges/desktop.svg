@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="22" viewBox="0 0 124 22" role="img" aria-label="Desktop GNOME">
+  <title>Desktop GNOME</title>
+  <rect width="124" height="22" rx="5" fill="#343945"/>
+  <path d="M62 0h57q5 0 5 5v12q0 5-5 5h-57Z" fill="#28619e"/>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle" fill="#fff">
+    <text x="31" y="15">Desktop</text>
+    <text x="93" y="15" font-weight="bold">GNOME</text>
+  </g>
+</svg>
