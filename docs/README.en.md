@@ -8,25 +8,25 @@
 <p align="center">Set RGB lighting, build AniMe Vision playlists and choose what happens when you close the lid.</p>
 
 <p align="center">
-  <a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1"><img alt="Preview 1.24.3" src="badges/preview.svg" /></a>
+  <a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0"><img alt="Release 1.25.0" src="badges/release.svg" /></a>
   <a href="INSTALL.md"><img alt="Board G835LW" src="badges/board.svg" /></a>
   <a href="INSTALL.md"><img alt="Ubuntu 24.04 LTS" src="badges/ubuntu.svg" /></a>
   <a href="INSTALL.md"><img alt="GNOME desktop" src="badges/desktop.svg" /></a>
   <a href="../LICENSE"><img alt="GPL-3.0-only" src="badges/license.svg" /></a>
 </p>
 
-<p align="center"><a href="https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb"><strong>Download for Ubuntu ↓</strong></a>　·　<a href="#inside-the-app">Features</a>　·　<a href="INSTALL.md">Installation</a>　·　<a href="INSTALL.md#first-run">First run</a></p>
+<p align="center"><a href="https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.deb"><strong>Download for Ubuntu ↓</strong></a>　·　<a href="#inside-the-app">Features</a>　·　<a href="INSTALL.md">Installation</a>　·　<a href="INSTALL.md#first-run">First run</a></p>
 
 ![Neon wave across the keyboard and light bar, with a red lid logo and LINUX on the matrix](images/lighting.gif)
 
-**Tested hardware** · ROG Strix SCAR 18 (G835LW) · Ubuntu 24.04 LTS (amd64) · GNOME. Other boards currently open in preview mode only.
+**Supported hardware** · ROG Strix SCAR 18 (G835LW) · Ubuntu 24.04 LTS (amd64) · GNOME. Other boards open in preview mode only.
 
 ## Quick install
 
-[Download the 1.24.3 preview DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb). Right-click in the download folder, select **Open in Terminal** and run this command.
+[Download the 1.25.0 DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.deb). Right-click in the download folder, select **Open in Terminal** and run this command.
 
 ```bash
-sudo apt install ./rog-linux-control-center-1.24.3.deb
+sudo apt install ./rog-linux-control-center-1.25.0.deb
 ```
 
 Open **ROG Linux Control Center** from the app menu. Select a zone in the laptop preview, choose an effect and click **Apply**. The first device change asks for permission. To explore offline, run `rogcc --preview`.
@@ -129,6 +129,6 @@ Choose separate actions for AC and battery. For example, closing the lid while p
 
 ## Project
 
-[Release notes and source](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1) · [Build](INSTALL.md#build) · [Upgrade](INSTALL.md#upgrade) · [Uninstall](INSTALL.md#uninstall) · [Contribute](../CONTRIBUTING.md) · [Report a vulnerability privately](../SECURITY.md)
+[Release notes](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0) · [Source ZIP](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.zip) · [Build](INSTALL.md#build) · [Upgrade](INSTALL.md#upgrade) · [Uninstall](INSTALL.md#uninstall) · [Contribute](../CONTRIBUTING.md) · [Report a vulnerability privately](../SECURITY.md)
 
 ROG Linux Control Center is an independent community project with no affiliation with or endorsement from ASUS. Original project code is licensed under [GPL-3.0-only](../LICENSE). The device illustration and pixel fonts retain their own notices. Trademarks belong to their owners. [Copyright](COPYRIGHT.md) · [Third-party credits](THIRD_PARTY.md)

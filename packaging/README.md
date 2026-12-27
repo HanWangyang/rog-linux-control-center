@@ -1,6 +1,6 @@
 # ROG Linux Control Center · 打包与迁移
 
-首次安装请看[简体中文指南](../docs/INSTALL.zh-CN.md)或 [English guide](../docs/INSTALL.md)。下文介绍 1.24.3 版 Ubuntu 24.04 amd64 桌面包的构建、校验和旧版迁移。所有命令从仓库根目录执行，示例将本地构建的安装包放在仓库上一级目录。
+首次安装请看[简体中文指南](../docs/INSTALL.zh-CN.md)或 [English guide](../docs/INSTALL.md)。下文介绍 1.25.0 版 Ubuntu 24.04 amd64 桌面包的构建、校验和旧版迁移。所有命令从仓库根目录执行，示例将本地构建的安装包放在仓库上一级目录。
 
 **从旧版升级时，请勿先卸载旧包。** 直接[安装桌面包](#安装更新和卸载)。新包通过 `Replaces` 接管 `local-rog-lighting` 的原有文件，避免卸载时清除应用内授权。保留预设、图钉、合盖设置、登录恢复和已安装的独立免密助手。
 
@@ -62,7 +62,7 @@
 
 保存草稿，关闭旧版窗口，从托盘退出。核对安装包的来源和内容，在普通桌面终端选择以下一种安装方式，根据系统提示认证。升级时保留已有授权、预设和启动记录。
 
-推荐使用 APT 安装上一步构建的包，以便一并安装缺少的依赖。使用预发布的 DEB 时，请按[下载安装步骤](../docs/INSTALL.zh-CN.md#package)操作。
+推荐使用 APT 安装上一步构建的包，以便一并安装缺少的依赖。使用已发布的 DEB 时，请按[下载安装步骤](../docs/INSTALL.zh-CN.md#package)操作。
 
 ```bash
 sudo apt install ../rog-linux-control-center.deb

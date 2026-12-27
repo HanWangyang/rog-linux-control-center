@@ -164,7 +164,7 @@ function setLanguage(value){
  document.documentElement.lang=value;
  document.title=tr('ROG 控制中心','ROG Linux Control Center','ROG コントロールセンター');
  document.querySelector('#playlist-mode').title=tr('选择多项内容，按顺序或随机播放','Play selected slides in order or at random','選んだ項目を順番またはランダムに再生');
- document.querySelector('h1').title=document.title+' 1.24.3';
+ document.querySelector('h1').title=document.title+' 1.25.0';
  picker.value=value;
  for(const [selector,...options] of labels){
    const e=document.querySelector(selector);
