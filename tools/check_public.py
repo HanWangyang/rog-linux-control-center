@@ -21,12 +21,27 @@ MAX_BYTES = 8 * 1024 * 1024
 # Review each screenshot and its metadata before recording the exact path and
 # SHA-256. Keep earlier digests for the same path to verify published history.
 SCREENSHOTS = {
+    'docs/images/aurora.gif': {'5686aad5dc9d85b4fc1c3146cf05a1facc2e3f07ccec20c9f8ad8ce01a902547'},
+    'docs/images/breath.gif': {'d01e8eb276d7b69dfd17e6762ebcbb6ec14a75d5e2a5cbc9cb3c71ae9303d9ff'},
+    'docs/images/comet.gif': {'acabf51335cf41bfa835384ae3bb8568dabb557dcff4341295562444f51af3cd'},
+    'docs/images/cycle.gif': {'738fa95f2723638c3b2933cce0ac00a208333b5b7ea41ce41cfe21c631a89894'},
     'docs/images/lighting.gif': {'d8fdb1350b7056cb0ba0674c332620a711628339699ac6f4bf418d57de891808'},
     'docs/images/matrix-sand.gif': {'dfad7607da60ba4eef3e74e557168804c8eeb8061fa170dccd4cffff9ae60cc5'},
     'docs/images/presets.gif': {'bbdb8516104915cde2145daf0dd945b5f1e168312929306ecb06fd3917cffd70'},
-    'docs/images/stars.gif': {'55215012adb30c779566546f36c671cd21f8856a0b2720594d03b91a91880dbb'},
-    'docs/images/vortex.gif': {'db58ae8275934d821a96dca17f1121512f7fdea6cb8899152c15420b69af6c18'},
-    'docs/images/wings.gif': {'793f952ff20bb991daca7bc3a487818b6b9d8e8942ad587bdd7c3e7f1d8ab2ff'},
+    'docs/images/ripple.gif': {'14caad4bc5b81a2ca0ee0a48863226186d860b21487482c347bdf364589bd846'},
+    'docs/images/stars.gif': {
+        '237e2bdc6d759ab0c98579f3529925595365c803506bba053fc82dbc37fee283',
+        '55215012adb30c779566546f36c671cd21f8856a0b2720594d03b91a91880dbb',
+    },
+    'docs/images/sweep.gif': {'27073dfb9f740126f82afe490e9221289913be3394186a16a27a7449ebfadf72'},
+    'docs/images/vortex.gif': {
+        '1be0dfbf28c2f34c99a806b279a8358eaca516d3bdedb6b95e7f92f20a9c5730',
+        'db58ae8275934d821a96dca17f1121512f7fdea6cb8899152c15420b69af6c18',
+    },
+    'docs/images/wings.gif': {
+        '6bd79b375cc102dc24336ee2b77eedf3e113aa87bdcd30104acfd0fd7a210134',
+        '793f952ff20bb991daca7bc3a487818b6b9d8e8942ad587bdd7c3e7f1d8ab2ff',
+    },
     'docs/images/matrix-en.png': {'14d46856ad9a74d1c725f5c563bff51603f18c1426e5bb1fe8c761e66e18500b'},
     'docs/images/matrix-zh.png': {'1eddf6a62e2d21121144ac1d3434f4d3bced89229f30e7a28179f32895f1cb75'},
     'docs/images/power-en.png': {'84ca001889c8f4df330127a90e54758de0ce300139ada4e9b62e6c5765419adb'},
