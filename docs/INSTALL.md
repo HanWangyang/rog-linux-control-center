@@ -1,40 +1,45 @@
 # Install ROG Linux Control Center
 
-[Overview](../README.md) · English / [简体中文](INSTALL.zh-CN.md) · [Upgrade](#upgrade) · [Uninstall](#uninstall)
+[Overview](README.en.md) · English / [简体中文](INSTALL.zh-CN.md) · [Upgrade](#upgrade) · [Uninstall](#uninstall)
 
-**Tested on** ROG Strix SCAR 18 **G835LW** with Ubuntu 24.04 LTS (amd64) and GNOME.
+**Tested on** ROG Strix SCAR 18 **G835LW** with Ubuntu 24.04 LTS (amd64) and GNOME. Other or unrecognized boards are preview-only.
 
-Check the board name and architecture in a terminal.
+<a id="package" name="package"></a>
+
+## Download and install
+
+**[Download the 1.24.3 preview DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb)** · [Release notes](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1)
+
+Right-click inside the download folder, choose **Open in Terminal** and run the command below. APT installs any missing dependencies.
+
+```bash
+sudo apt install ./rog-linux-control-center-1.24.3.deb
+```
+
+<details>
+<summary>Optional · Verify the download before installing</summary>
+
+Save [SHA256SUMS](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/SHA256SUMS) from the same release in the folder with the DEB, then run the following command.
+
+```bash
+sha256sum --check --strict --ignore-missing SHA256SUMS
+```
+
+Look for `OK` next to the DEB filename. If the check fails or the filename is missing, download the files again before installing.
+
+</details>
+
+<details>
+<summary>How do I check my board and system architecture?</summary>
 
 ```bash
 cat /sys/class/dmi/id/board_name
 dpkg --print-architecture
 ```
 
-Expect `G835LW` and `amd64`. If the board is different or cannot be identified, the app opens in preview mode with no hardware access or lid control.
+The tested laptop reports `G835LW` and `amd64`. If the board is different or cannot be identified, the app does not access lighting devices or manage lid actions.
 
-<a id="package" name="package"></a>
-
-## Download and install
-
-Open the [1.24.3 preview release](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1). Under **Assets**, download these two files into the same empty folder.
-
-- `rog-linux-control-center-1.24.3.deb` · Desktop package
-- `SHA256SUMS` · Checksum list
-
-The ZIP is optional. If the release is unavailable, [build from source](#build).
-
-Check the repository name and release version first. Then open a terminal in the download folder and verify the file integrity.
-
-```bash
-sha256sum --check --strict --ignore-missing SHA256SUMS
-```
-
-Continue only if the **DEB** is listed as `OK`. APT also installs missing runtime dependencies.
-
-```bash
-sudo apt install ./rog-linux-control-center-1.24.3.deb
-```
+</details>
 
 <a id="first-run" name="first-run"></a>
 
