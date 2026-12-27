@@ -53,11 +53,38 @@ def export(archive, directory, commit):
     return source
 
 
+def check_downloads(source, version):
+    """Reject mixed release tags and stale installation commands before packaging."""
+    base = 'https://github.com/HanWangyang/rog-linux-control-center/releases/'
+    deb = f'{NAME}-{version}.deb'
+    archive = f'{NAME}-{version}.zip'
+    pages = ('README.md', 'docs/README.en.md', 'docs/INSTALL.zh-CN.md', 'docs/INSTALL.md')
+    tag = None
+    for page in pages:
+        text = (source/page).read_text()
+        links = re.findall(re.escape(base)+r'([^\s)"<>]+)', text)
+        if tag is None:
+            tag = next((path[4:] for path in links if path.startswith('tag/')), '')
+            check(re.fullmatch('v'+re.escape(version)+r'(?:-[a-zA-Z0-9.-]+)?', tag),
+                  'Release tag does not match the package version.')
+        prefix = f'download/{tag}/'
+        required = {'tag/'+tag, prefix+deb, prefix+archive}
+        if 'INSTALL' in page:
+            required.add(prefix+'SHA256SUMS')
+            check('--branch '+tag+' ' in text, 'Source checkout version mismatch in '+page)
+        check(required <= set(links) <= required | {prefix+'SHA256SUMS'},
+              'Missing or stale release link in '+page)
+        commands = re.findall(r'^sudo apt install \./(\S+\.deb)$', text, re.M)
+        check(commands == [deb], 'Installation command mismatch in '+page)
+    check(version in (source/'docs/badges/release.svg').read_text(), 'Stale version badge.')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='new local directory outside the repository')
     parser.add_argument('-j', '--jobs', type=int, default=1)
     parser.add_argument('--previous', type=Path, help='optional original 1.18.0 DEB for the rename test')
+    parser.add_argument('--upgrade-from', type=Path, help='earlier DEB with the current package name')
     args=parser.parse_args()
     check(os.getuid()==os.geteuid()!=0 and not sys.flags.optimize, 'Use a regular user without -O.')
     check(args.jobs>0, 'Jobs must be positive.')
@@ -84,12 +111,14 @@ def main():
         package=result/(NAME+'.deb')
         verify('packaging/build.py',package)
         verify('packaging/check.py',package,folder)
-        verify('packaging/check_lifecycle.py',package)
+        upgrade = ['--upgrade-from', args.upgrade_from.resolve(strict=True)] if args.upgrade_from else []
+        verify('packaging/check_lifecycle.py',package,*upgrade)
         version=run('dpkg-deb','-f',package,'Version',capture=True).decode().strip()
         check(re.fullmatch(r'\d+\.\d+\.\d+',version), 'Unexpected version.')
         for file in ('README.md','docs/README.en.md','docs/GUIDE.md','docs/INSTALL.md',
                      'docs/INSTALL.zh-CN.md','src/index.html','src/locale.js','CHANGELOG.md','packaging/README.md'):
             check(version in (source/file).read_text(), 'Version mismatch in '+file)
+        check_downloads(source,version)
         verify('packaging/check_reproducible.py','--compare',package)
         if args.previous:
             verify('packaging/check_rename.py',args.previous.resolve(strict=True),package)

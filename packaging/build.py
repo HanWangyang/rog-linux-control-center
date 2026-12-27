@@ -62,7 +62,7 @@ def build(output, version):
     if os.geteuid() == 0:
         raise SystemExit('Build the package as a regular user.')
     if not re.fullmatch(r'[0-9]+(?:[.][0-9]+){1,3}', version):
-        raise SystemExit('Use a numeric version, for example 1.24.3')
+        raise SystemExit('Use a numeric version, for example 1.25.0')
     if output.suffix != '.deb' or output.is_symlink():
         raise SystemExit('Expected a regular .deb output path')
     timestamp = os.environ.get('SOURCE_DATE_EPOCH', str(DEFAULT_EPOCH))
@@ -139,5 +139,5 @@ def build(output, version):
 
 if __name__ == '__main__':
     if len(sys.argv) not in (2,3):
-        raise SystemExit('Usage: /usr/bin/python3 -I -B build.py app.deb [1.24.3]')
-    build(Path(sys.argv[1]).absolute(),sys.argv[2] if len(sys.argv)==3 else '1.24.3')
+        raise SystemExit('Usage: /usr/bin/python3 -I -B build.py app.deb [1.25.0]')
+    build(Path(sys.argv[1]).absolute(),sys.argv[2] if len(sys.argv)==3 else '1.25.0')

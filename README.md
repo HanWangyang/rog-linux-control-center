@@ -8,25 +8,25 @@
 <p align="center">在 Linux 上调键盘和环绕灯带，让背盖播放点阵动画，选择合盖后睡眠或继续运行。</p>
 
 <p align="center">
-  <a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1"><img alt="预发布版 1.24.3" src="docs/badges/preview.svg" /></a>
+  <a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0"><img alt="正式版 1.25.0" src="docs/badges/release.svg" /></a>
   <a href="docs/INSTALL.zh-CN.md"><img alt="实测主板 G835LW" src="docs/badges/board.svg" /></a>
   <a href="docs/INSTALL.zh-CN.md"><img alt="Ubuntu 24.04 LTS" src="docs/badges/ubuntu.svg" /></a>
   <a href="docs/INSTALL.zh-CN.md"><img alt="GNOME 桌面" src="docs/badges/desktop.svg" /></a>
   <a href="LICENSE"><img alt="GPL-3.0-only" src="docs/badges/license.svg" /></a>
 </p>
 
-<p align="center"><a href="https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb"><strong>下载 Ubuntu 安装包 ↓</strong></a>　·　<a href="#功能一览">功能一览</a>　·　<a href="docs/INSTALL.zh-CN.md">安装指南</a>　·　<a href="docs/GUIDE.md">使用手册</a></p>
+<p align="center"><a href="https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.deb"><strong>下载 Ubuntu 安装包 ↓</strong></a>　·　<a href="#功能一览">功能一览</a>　·　<a href="docs/INSTALL.zh-CN.md">安装指南</a>　·　<a href="docs/GUIDE.md">使用手册</a></p>
 
 ![霓虹彩虹波扫过键盘和环绕灯带，背盖徽标保持红色，点阵显示 LINUX](docs/images/lighting.gif)
 
-**实测**　ROG 枪神 Strix SCAR 18（G835LW） · Ubuntu 24.04 LTS（amd64） · GNOME。其他主板仅预览。
+**适用机型**　ROG 枪神 Strix SCAR 18（G835LW） · Ubuntu 24.04 LTS（amd64） · GNOME。其他主板仅预览。
 
 ## 快速安装
 
-[下载 1.24.3 预发布版 DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb)，在下载目录中右键选择「在终端打开」，运行一条命令。
+[下载 1.25.0 正式版 DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.deb)，在下载目录中右键选择「在终端打开」，运行一条命令。
 
 ```bash
-sudo apt install ./rog-linux-control-center-1.24.3.deb
+sudo apt install ./rog-linux-control-center-1.25.0.deb
 ```
 
 从应用菜单打开 **ROG 控制中心**，点机身上的灯区，选好效果再点「应用灯效」。首次控制设备才会申请灯控权限。只想看看界面，可以运行 `rogcc --preview`。
@@ -129,6 +129,6 @@ python3 /opt/rog-lighting/live.py text '开会中' --motion sand --ttl 30
 
 ## 项目资料
 
-[发布说明与源码](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1) · [源码构建](docs/INSTALL.zh-CN.md#build) · [升级](docs/INSTALL.zh-CN.md#upgrade) · [卸载](docs/INSTALL.zh-CN.md#uninstall) · [参与开发](CONTRIBUTING.md) · [私下报告安全问题](SECURITY.md)
+[发布说明](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0) · [源码 ZIP](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.zip) · [源码构建](docs/INSTALL.zh-CN.md#build) · [升级](docs/INSTALL.zh-CN.md#upgrade) · [卸载](docs/INSTALL.zh-CN.md#uninstall) · [参与开发](CONTRIBUTING.md) · [私下报告安全问题](SECURITY.md)
 
 ROG Linux Control Center 由社区独立开发，与华硕无隶属关系，未获官方背书。原创代码采用 [GPL-3.0-only](LICENSE)。设备示意图和点阵字库保留各自的许可声明，商标归相应权利人所有。[版权与许可](docs/COPYRIGHT.md) · [第三方来源](docs/THIRD_PARTY.md)

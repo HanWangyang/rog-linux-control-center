@@ -76,8 +76,16 @@ def fixture(work, archive):
     return package, version, files
 
 
-def verify(work, archive):
-    package, version, files = fixture(work, archive)
+def verify(work, archive, upgrade_from=None):
+    candidate = fixture(work, archive)
+    initial = candidate
+    if upgrade_from is not None:
+        previous = work/'previous'
+        previous.mkdir()
+        initial = fixture(previous, upgrade_from)
+        if tuple(map(int, initial[1].split('.'))) >= tuple(map(int, candidate[1].split('.'))):
+            raise ValueError('The starting package must have a lower version')
+
     root = work/'root'
     db = root/'var/lib/dpkg'
     db.mkdir(parents=True)
@@ -85,7 +93,8 @@ def verify(work, archive):
     home = root/'home/fixture/.config'
     preserved = {}
 
-    def step(operation):
+    def step(operation, bundle=candidate):
+        package, version, files = bundle
         installing = operation == '--install'
         run(work, 'dpkg', '--root='+str(root), '--admindir='+str(db),
             '--log='+str(work/'dpkg.log'), '--force-not-root', '--no-triggers',
@@ -106,30 +115,37 @@ def verify(work, archive):
         assert preserved == {p: (p.stat().st_ino, p.read_bytes())
                              for p in home.rglob('*') if p.is_file()}
 
-    step('--install')
+    step('--install', initial)
     # Simulate the user creating settings and enabling startup after first use.
-    for name in ('rog-lighting/startup.json', 'rog-lighting/presets.json',
+    for name in ('rog-lighting/theme', 'rog-lighting/startup.json', 'rog-lighting/presets.json',
                  'rog-lighting/language', 'rog-lighting/power.json',
                  'autostart/local.rog.Lighting.desktop'):
         path = home/name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('user-owned fixture '+name+'\n')
         preserved[path] = path.stat().st_ino, path.read_bytes()
+    if upgrade_from is not None:
+        step('--install')
+        print(f'PASS: same-package upgrade {initial[1]} -> {candidate[1]}, single desktop entry, '
+              'six synthetic user files unchanged (data only, no hooks).')
     for operation in ('--install', '--remove', '--install', '--purge'):
         step(operation)
-    print(f'PASS: private dpkg root, {len(files)} desktop files, install, overwrite, '
+    print(f'PASS: private dpkg root, {len(candidate[2])} desktop files, install, overwrite, '
           'remove, reinstall, purge. Synthetic settings unchanged (data only, no hooks).')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path, metavar='APP.deb')
+    parser.add_argument('--upgrade-from', type=Path, metavar='OLDER.deb',
+                        help='start with an earlier release of the same desktop package')
     args = parser.parse_args()
     if not __debug__ or os.getuid() == 0 or os.getuid() != os.geteuid():
         parser.error('Run as an ordinary user without -O.')
     os.umask(0o022)
     with tempfile.TemporaryDirectory(prefix='rog-lifecycle-') as tmp:
         try:
-            verify(Path(tmp), args.archive.resolve(strict=True))
+            verify(Path(tmp), args.archive.resolve(strict=True),
+                   args.upgrade_from.resolve(strict=True) if args.upgrade_from else None)
         except (ValueError, OSError, tarfile.TarError, subprocess.CalledProcessError) as exc:
             parser.error(str(exc))

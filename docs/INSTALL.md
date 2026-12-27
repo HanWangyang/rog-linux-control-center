@@ -2,24 +2,24 @@
 
 [Overview](README.en.md) · English / [简体中文](INSTALL.zh-CN.md) · [Upgrade](#upgrade) · [Uninstall](#uninstall)
 
-**Tested on** ROG Strix SCAR 18 **G835LW** with Ubuntu 24.04 LTS (amd64) and GNOME. Other or unrecognized boards are preview-only.
+**Hardware testing** · We tested lighting, matrix playlists and lid wake during development on a ROG Strix SCAR 18 **G835LW** with Ubuntu 24.04 LTS (amd64) and GNOME. Other boards are preview-only.
 
 <a id="package" name="package"></a>
 
 ## Download and install
 
-**[Download the 1.24.3 preview DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb)** · [Release notes](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1)
+**[Download the 1.25.0 DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.deb)** · [Release notes](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0)
 
 Right-click inside the download folder, choose **Open in Terminal** and run the command below. APT installs any missing dependencies.
 
 ```bash
-sudo apt install ./rog-linux-control-center-1.24.3.deb
+sudo apt install ./rog-linux-control-center-1.25.0.deb
 ```
 
 <details>
 <summary>Optional · Verify the download before installing</summary>
 
-Save [SHA256SUMS](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/SHA256SUMS) from the same release in the folder with the DEB, then run the following command.
+Save [SHA256SUMS](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/SHA256SUMS) from the same release in the folder with the DEB, then run the following command.
 
 ```bash
 sha256sum --check --strict --ignore-missing SHA256SUMS
@@ -79,12 +79,12 @@ This removes the app, its AppArmor profile and grants created in the app. Person
 
 ## Alternative · Build from source
 
-Start in a writable folder. Install the build tools, then clone the public repository.
+In a writable folder, install the build tools and clone the 1.25.0 release. You can skip the Git clone by extracting the [matching source ZIP](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.zip) and opening the `rog-linux-control-center` folder.
 
 ```bash
 sudo apt update
 sudo apt install git build-essential python3.12-dev apparmor desktop-file-utils
-git clone https://github.com/HanWangyang/rog-linux-control-center.git
+git clone --depth 1 --branch v1.25.0 https://github.com/HanWangyang/rog-linux-control-center.git
 cd rog-linux-control-center
 ```
 

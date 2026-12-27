@@ -2,24 +2,24 @@
 
 [项目首页](../README.md) · [English](INSTALL.md) / 简体中文 · [升级](#upgrade) · [卸载](#uninstall)
 
-**实测环境**　ROG Strix SCAR 18 **G835LW**、Ubuntu 24.04 LTS（amd64）、GNOME 桌面。其他主板或无法识别的机型仅可预览。
+**实机测试范围**　开发期间在 ROG Strix SCAR 18 **G835LW** 上验证过灯控、点阵轮播和合盖唤醒，系统为 Ubuntu 24.04 LTS（amd64）和 GNOME。其他主板或无法识别的机型仅可预览。
 
 <a id="package" name="package"></a>
 
 ## 下载并安装
 
-**[下载 1.24.3 预发布版 DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb)** · [发布说明](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1)
+**[下载 1.25.0 正式版 DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.deb)** · [发布说明](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0)
 
 在下载目录中右键选择「在终端打开」，运行下面这条命令。APT 会一并安装缺少的依赖。
 
 ```bash
-sudo apt install ./rog-linux-control-center-1.24.3.deb
+sudo apt install ./rog-linux-control-center-1.25.0.deb
 ```
 
 <details>
 <summary>可选 · 安装前校验下载文件</summary>
 
-将同一版本的 [SHA256SUMS](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/SHA256SUMS) 保存到 DEB 所在文件夹，运行以下命令。
+将同一版本的 [SHA256SUMS](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/SHA256SUMS) 保存到 DEB 所在文件夹，运行以下命令。
 
 ```bash
 sha256sum --check --strict --ignore-missing SHA256SUMS
@@ -79,12 +79,12 @@ sudo apt purge rog-linux-control-center
 
 ## 可选方式 · 从源码构建
 
-在有写入权限的目录打开终端，安装构建工具并下载源码。
+在有写入权限的目录打开终端，安装构建工具并下载 1.25.0 源码。也可以用[同版本源码 ZIP](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.zip) 代替 Git 克隆，解压后进入 `rog-linux-control-center` 目录。
 
 ```bash
 sudo apt update
 sudo apt install git build-essential python3.12-dev apparmor desktop-file-utils
-git clone https://github.com/HanWangyang/rog-linux-control-center.git
+git clone --depth 1 --branch v1.25.0 https://github.com/HanWangyang/rog-linux-control-center.git
 cd rog-linux-control-center
 ```
 
