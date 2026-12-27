@@ -19,7 +19,7 @@
 
 ![霓虹彩虹波扫过键盘和环绕灯带，背盖徽标保持红色，点阵显示 LINUX](docs/images/lighting.gif)
 
-**实测机型**　ROG 枪神 Strix SCAR 18（G835LW） · Ubuntu 24.04 LTS（amd64） · GNOME。其他主板目前仅可预览。
+**实测**　ROG 枪神 Strix SCAR 18（G835LW） · Ubuntu 24.04 LTS（amd64） · GNOME。其他主板仅预览。
 
 ## 快速安装
 
@@ -41,17 +41,48 @@ sudo apt install ./rog-linux-control-center-1.24.3.deb
 
 ![RGB 灯光界面，键盘和灯带为彩虹波，背盖徽标为常亮](docs/images/rgb-zh.png)
 
-**双翼开合 · 霓虹**　两束光从左右向中间合拢，再向外展开。调高「上下差速」，下排按键会抢先一步。
+**灯效演示**　标题里的前一项是灯效模式，后一项是配色。左边看键盘和整圈灯带，右边看背盖徽标和点阵。
 
-<p align="center"><img src="docs/images/wings.gif" width="100%" alt="粉紫色光带从键盘两侧合拢，再变成青蓝色向两侧展开" /></p>
+**双翼开合 · 霓虹**　两束光在键盘中央相遇，再沿灯带向两侧展开。调高「上下差速」，下排会抢先一步。
 
-**旋涡 · 落日**　橙红和紫色绕着键盘中心旋转。把中心移到方向键附近，光就会偏向右侧。
+![两侧粉紫色灯光合拢，蓝光展开，背盖点阵显示手柄](docs/images/wings.gif)
 
-<p align="center"><img src="docs/images/vortex.gif" width="100%" alt="橙红、金色与紫色的光在键盘上旋转" /></p>
+**旋涡 · 落日**　橙红和紫色绕着键盘中心旋转。把中心移到方向键附近，旋涡也会跟过去。
 
-**星空 · 深海**　蓝绿色光点在不同按键上交替亮起，环绕灯带也会分段闪烁。
+![暖色旋涡绕过键盘和机身四边，背盖显示闪电](docs/images/vortex.gif)
 
-<p align="center"><img src="docs/images/stars.gif" width="100%" alt="蓝绿色光点在键盘的不同位置渐亮、淡出" /></p>
+**星空 · 深海**　按键和灯带分段闪烁，背盖徽标单独设为蓝色呼吸。
+
+![蓝绿星光沿整圈灯带跳动，旁边的背盖显示月亮](docs/images/stars.gif)
+
+**极光 · 青柠**　绿色光带起伏着掠过键盘，背盖配一枚音符。
+
+![绿色极光扫过键盘、整圈灯带和背盖徽标，点阵显示音符](docs/images/aurora.gif)
+
+**涟漪 · 彩虹**　把起点放在键盘左上角，彩色波纹会一圈圈扩散到机身边缘。
+
+![彩虹涟漪从键盘左上角扩散至灯带，背盖显示笑脸](docs/images/ripple.gif)
+
+**彗星 · 单色**　一道红光从左向右划过，环绕灯带上留下一段渐暗的尾迹。
+
+![红色彗星横穿键盘和环绕灯带，背盖显示汽车](docs/images/comet.gif)
+
+<details>
+<summary><strong>查看更多灯效 · 斜向扫光、色彩循环、呼吸</strong></summary>
+
+**斜向扫光 · 深海**　从左上扫向右下，前后两道光先后穿过键盘。
+
+![蓝色扫光穿过键盘和灯带，背盖显示 LINUX](docs/images/sweep.gif)
+
+**色彩循环 · 彩虹**　键盘、灯带和背盖徽标同时换色，点阵保留一颗白色爱心。
+
+![整机同步循环变色，背盖点阵显示爱心](docs/images/cycle.gif)
+
+**呼吸 · 单色**　选一盏暖黄灯，让三个 RGB 区域一起渐亮、渐暗。
+
+![暖黄光在键盘、整圈灯带和徽标上缓缓明灭，背盖显示咖啡杯](docs/images/breath.gif)
+
+</details>
 
 ### AniMe 点阵
 

@@ -41,17 +41,48 @@ Run a rainbow wave across the keyboard and light bar while the lid logo stays re
 
 ![The keyboard and wraparound light bar share a wave while the lid logo stays red](images/rgb-en.png)
 
-**Wings · Neon**　Two bands of light meet in the middle and fan back out. Adjust the speed difference between rows to let the bottom row lead.
+**Lighting demos**　Each title pairs an effect with a palette. The left view shows the keyboard and wraparound light bar. The right shows the lid logo and matrix.
 
-<p align="center"><img src="images/wings.gif" width="100%" alt="Pink and violet bands close in from both sides, then open out in cyan and blue" /></p>
+**Wings · Neon**　Two beams meet in the middle and sweep back out along the light bar. Increase the speed difference between rows to let the bottom row lead.
 
-**Vortex · Sunset**　Amber and violet spin around a point you choose. Move the center toward the arrow keys to shift the swirl to the right.
+![Violet bands close in and blue bands open out around a gamepad on the lid](images/wings.gif)
 
-<p align="center"><img src="images/vortex.gif" width="100%" alt="Amber, gold and violet rotate across the keyboard" /></p>
+**Vortex · Sunset**　Amber and violet spin around the center of the keyboard. Move the center toward the arrow keys to shift the swirl to the right.
 
-**Stars · Ocean**　Blue and teal points fade in and out on individual keys. Sections of the light bar sparkle independently.
+![Warm colors spiral around the keyboard and light bar with a lightning bolt on the lid](images/vortex.gif)
 
-<p align="center"><img src="images/stars.gif" width="100%" alt="Individual keys twinkle in shades of blue and teal" /></p>
+**Stars · Ocean**　Keys and sections of the light bar twinkle independently. The lid logo pulses softly in blue.
+
+![Blue and teal points of light twinkle around the entire deck beside a crescent moon on the lid](images/stars.gif)
+
+**Aurora · Lime**　A green band rises and falls as it crosses the keys. A music note stays lit on the lid.
+
+![Green light rolls over the keyboard, wraparound light bar and lid logo beside a music note](images/aurora.gif)
+
+**Ripple · Rainbow**　Place the origin near the upper left of the keyboard and watch each ring of color reach the edges.
+
+![Concentric waves spread from the upper left to the light bar beside a smiling face on the lid](images/ripple.gif)
+
+**Comet · Mono**　A red streak races from left to right, leaving a fading trail along the light bar.
+
+![Red light streaks across the keys and light bar with a car on the lid](images/comet.gif)
+
+<details>
+<summary><strong>More effects · Sweep, Cycle and Breathing</strong></summary>
+
+**Sweep · Ocean**　Two blue bands sweep diagonally from the upper left to the lower right.
+
+![Diagonal blue beams cross the keyboard and light bar beside LINUX on the lid](images/sweep.gif)
+
+**Cycle · Rainbow**　The keyboard, bar and logo change color together while a white heart stays on the lid.
+
+![All RGB zones cycle through the same colors beside a white heart](images/cycle.gif)
+
+**Breathing · Mono**　Choose a warm amber and let all three RGB zones fade in and out together.
+
+![Amber light breathes across the keyboard, light bar and logo beside a coffee cup](images/breath.gif)
+
+</details>
 
 ### AniMe Vision
 
