@@ -1,48 +1,63 @@
-# ROG Linux Control Center · ROG 控制中心
+<p align="center"><strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a></p>
 
-在 Linux 桌面上调整 ROG 笔记本的灯光、背盖点阵和合盖动作。
+<h1 align="center">
+  <img src="src/rog.svg" width="72" alt="" /><br />
+  ROG Linux Control Center
+</h1>
 
-**独立社区项目** · 与华硕无隶属关系，未获华硕官方背书。
+<p align="center">Set RGB lighting, build AniMe Vision playlists and choose what happens when you close the lid.</p>
 
-Independent community project for compatible ROG laptops. Not affiliated with or endorsed by ASUS.
+<p align="center">
+  <a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1"><img alt="Preview 1.24.3" src="https://img.shields.io/badge/Preview-1.24.3-dc3450?style=flat" /></a>
+  <a href="docs/INSTALL.md"><img alt="Board G835LW" src="https://img.shields.io/badge/Board-G835LW-6256ba?style=flat" /></a>
+  <a href="docs/INSTALL.md"><img alt="Ubuntu 24.04 LTS" src="https://img.shields.io/badge/Ubuntu-24.04_LTS-d3542b?style=flat" /></a>
+  <a href="docs/INSTALL.md"><img alt="Desktop GNOME" src="https://img.shields.io/badge/Desktop-GNOME-306cb4?style=flat" /></a>
+  <a href="LICENSE"><img alt="License GPLv3 only" src="https://img.shields.io/badge/License-GPLv3_only-167967?style=flat" /></a>
+</p>
 
-**1.24.3 · 本地公开候选**　[安装与升级](packaging/README.md) · [使用手册](GUIDE.md) · [实时接口](LIVE.md) · [更新记录](CHANGELOG.md) · [GPL-3.0-only](LICENSE)
+<p align="center"><a href="https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1"><strong>Download preview</strong></a>　·　<a href="docs/INSTALL.md"><strong>Installation</strong></a>　·　<a href="docs/INSTALL.md#first-run"><strong>First run</strong></a>　·　<a href="CHANGELOG.md"><strong>Changelog</strong></a></p>
 
-## 我的电脑能用吗？
+![A moving neon wave on the keyboard and light bar, a red lid logo and LINUX on the matrix](docs/images/lighting.gif)
 
-实机验证范围为 ROG Strix SCAR 18 **G835LW**，Ubuntu 24.04 amd64 和 GNOME。其他型号即使外观相同，也不能据此判断控制器兼容。
+**Tested hardware** · ROG Strix SCAR 18 **G835LW** on Ubuntu 24.04 LTS (amd64) with GNOME. Other boards open in preview mode only. This independent community project is not affiliated with or endorsed by ASUS.
 
-| 启动时检测结果 | 可以做什么 |
-| --- | --- |
-| G835LW，灯控接口匹配 | 预览和应用灯效，管理预设。在支持的桌面会话下设置合盖动作 |
-| G835LW，部分接口缺失 | 各灯控接口独立检查，无法识别的区域不可写。合盖动作取决于系统电源服务 |
-| 其他机型或无法确认主板型号 | 只预览，不请求硬件授权，不启动常驻托盘，不接管合盖 |
+## Get started
 
-只想看看效果，可以在安装后运行 `rogcc --preview`。预览里的改动不会写入设备或覆盖已保存的预设。
+1. [Download the 1.24.3 preview](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1). Under **Assets**, save the `.deb` and `SHA256SUMS` in the same folder.
+2. [Verify and install the package](docs/INSTALL.md#package). Open **ROG Linux Control Center** from the app menu or run `rogcc`.
+3. Select a zone in the laptop preview. Pick an effect, then click **Apply**. The first hardware change asks for permission. You can try effects and save presets before granting access.
 
-## 第一次使用
+Want a look without touching the hardware? Run `rogcc --preview` after installation. Its presets are temporary.
 
-1. 按[安装说明](packaging/README.md)构建并安装通用桌面包。升级直接安装新包，请保留旧包直到接管完成。
-2. 从应用菜单打开「ROG 控制中心」，也可以运行 `rogcc`。新用户先预览，第一次应用灯效时再决定是否为本机账户记住权限。安装包的系统认证和灯控授权分别进行。
-3. 在「RGB 灯光」中点键盘、灯带或徽标，或者切到「AniMe 点阵」。满意后点「应用」。保存预设时可以只选需要切换的区域。
-4. 关闭窗口后托盘仍能切换预设和临时熄灯。要完全退出，从托盘选择「退出控制中心」。
+## Inside the app
 
-## 常用功能
+| RGB lighting | AniMe Vision |
+| :--- | :--- |
+| [![Neon wave on the keyboard and light bar with a solid red lid logo](docs/images/rgb-en.png)](docs/images/rgb-en.png) | [![An 810-LED heart and a four-item playlist with individual timers](docs/images/matrix-en.png)](docs/images/matrix-en.png) |
+| Set the keyboard, wraparound light bar and lid logo independently. Preview color, direction and speed. | Mix text, pixel art and clocks on 810 LEDs. Give each item its own duration and play in order or shuffle. |
+| **Presets & tray** | **Power & lid** |
+| [![Saving a Coding preset for only the keyboard and matrix](docs/images/preset-en.png)](docs/images/preset-en.png) | [![Light theme with separate plugged-in and battery profiles](docs/images/power-en.png)](docs/images/power-en.png) |
+| Save just the keyboard and matrix in a Coding preset. Pin it to the tray to switch without changing the other lights. | Keep a task running while plugged in, and sleep on battery. Configure each profile separately. |
 
-| 想做的事 | 从这里开始 |
-| --- | --- |
-| 让某套灯光只改键盘和点阵 | [局部预设与托盘](GUIDE.md#保存和切换预设) |
-| 让背盖依次显示文字、像素图、时钟 | [点阵轮播](GUIDE.md#点阵轮播) |
-| 向背盖推送本地程序的状态 | [实时接口](LIVE.md) |
-| 接电与电池用不同的合盖动作 | [电源与合盖](GUIDE.md#电源与合盖) |
-| 登录时恢复上次效果，或换电脑前导出设置 | [登录恢复](GUIDE.md#登录后恢复灯光) · [备份与恢复](GUIDE.md#备份与恢复) |
+*Select a screenshot for the full view. The preview and screenshots use the real desktop UI with simulated device data.*
 
-**合盖继续运行仍然耗电、发热。** 保持通风，装包前请确认已睡眠或关机。真正挂起时软件动画暂停，点阵可熄灭或播放设备动画。不要依赖合盖期间自定义文字继续播放。
+> **Closing the lid** · Keep running locks the screen and leaves the computer awake. Keep vents clear and suspend or shut down before putting it in a bag. During suspend, software animations stop. The matrix can turn off or show a firmware animation.
 
-## 开发和分发
+<details>
+<summary><strong>Send a status to the lid from a script</strong></summary>
 
-[贡献与测试](CONTRIBUTING.md) · [私下报告安全问题](SECURITY.md#私下报告安全问题) · [隐私与权限](SECURITY.md#运行边界) · [第三方来源](THIRD_PARTY.md) · [候选版本检查](RELEASE.md)
+In **AniMe Matrix**, select **Live input** and apply it. From the same desktop account, show a message for 30 seconds.
 
-本项目原创部分采用 [GNU GPL 第 3 版](LICENSE)（`GPL-3.0-only`），只适用第 3 版，允许商用和收费分发。分发改版需标明改动和日期，并按 GPLv3 授权。提供安装包下载时，请在同一位置提供对应源码的免费下载。详见[版权与许可范围](COPYRIGHT.md)。
+```bash
+python3 /opt/rog-lighting/live.py text 'Coding' --motion sand --ttl 30
+```
 
-默认应用图标「弯刃」由项目绘制。设备型号和机身示意用于识别兼容硬件与灯区。背盖灯位图沿用上游 MPL-2.0 声明，位图字库沿用 OFL-1.1。商标及标识归各自权利人所有，开源许可不代表品牌授权。详见[素材来源](THIRD_PARTY.md)。程序不提供担保。
+Apply another matrix mode to stop live input. See the [command and JSON examples in Chinese](docs/LIVE.md).
+
+</details>
+
+## Project
+
+[Build from source](docs/INSTALL.md#build) · [Upgrade](docs/INSTALL.md#upgrade) · [Uninstall](docs/INSTALL.md#uninstall) · [Contribute](CONTRIBUTING.md) · [Report a vulnerability privately](SECURITY.md)
+
+Original project code is licensed under [GPL-3.0-only](LICENSE). The device illustration and pixel fonts retain their respective notices. Trademarks belong to their owners. [Copyright](docs/COPYRIGHT.md) · [Third-party credits](docs/THIRD_PARTY.md)

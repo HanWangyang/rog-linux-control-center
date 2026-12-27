@@ -1,5 +1,8 @@
 """Run the source preflight on synthetic repositories, even from a source ZIP."""
+from contextlib import chdir
+from hashlib import sha256
 from pathlib import Path
+import runpy
 import subprocess
 import tempfile
 import unittest
@@ -105,6 +108,43 @@ class PublicFiles(unittest.TestCase):
             self.assertIn(finding, report)
         self.assertEqual(before, self.git('show-ref'))
         self.scan('--tree', '.')
+
+    def test_reviewed_screenshots(self):
+        self.init()
+        check = runpy.run_path(str(SCRIPT))
+        name = 'docs/images/fixture.png'
+        path = self.root/name
+        path.parent.mkdir(parents=True)
+        # Synthetic binary blobs stand in for two reviewed versions.
+        images = [b'\x89PNG\r\n\x1a\n' + version for version in (b'first', b'second')]
+        check['SCREENSHOTS'][name] = {sha256(data).hexdigest() for data in images}
+
+        def verify(expected):
+            for mode in ('tree', 'history'):
+                scan = check['Scan']()
+                with chdir(self.root):
+                    if mode == 'tree':
+                        scan.tree(self.root)
+                    else:
+                        scan.history()
+                self.assertEqual({(kind, file) for kind, file, _, _ in scan.findings},
+                                 {('binary', file) for file in expected}, mode)
+
+        for data in images:
+            path.write_bytes(data)
+            self.git('add', name)
+            self.git('commit', '-qm', 'reviewed image')
+            verify(set())
+
+        invalid = {name: images[1] + b'extra',
+                   'docs/images/renamed.png': images[0],
+                   'elsewhere.png': images[1],
+                   'docs/images/unknown.png': b'not a screenshot'}
+        for file, data in invalid.items():
+            (self.root/file).write_bytes(data)
+        self.git('add', '.')
+        self.git('commit', '-qm', 'unreviewed files')
+        verify(set(invalid))
 
 
 if __name__ == '__main__':

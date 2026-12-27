@@ -8,7 +8,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'src'
 spec=importlib.util.spec_from_file_location('signage_fonts',ROOT/'signage.py')
 s=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(s)

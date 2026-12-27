@@ -197,7 +197,10 @@ X-GNOME-Autostart-enabled=true
         # or --migrate. A normal login should leave that entry untouched.
         if on_login and current==self.desktop(installed,mode=mode,before_tryexec=True):
             return
-        if not (self.known_desktop(current) or self.known_desktop(current,installed)):
+        # An explicit migration from a checkout also recognizes its pre-src layout.
+        old_checkout = (not on_login and BASE.name == 'src'
+                        and self.known_desktop(current, BASE.parent))
+        if not (old_checkout or self.known_desktop(current) or self.known_desktop(current,installed)):
             raise ValueError('登录入口已被更改，已保留原文件。')
         _write(self.entry,target,0o644)
 

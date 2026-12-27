@@ -18,6 +18,19 @@ import sys
 
 
 MAX_BYTES = 8 * 1024 * 1024
+# Review each screenshot and its metadata before recording the exact path and
+# SHA-256. Keep earlier digests for the same path to verify published history.
+SCREENSHOTS = {
+    'docs/images/lighting.gif': {'d8fdb1350b7056cb0ba0674c332620a711628339699ac6f4bf418d57de891808'},
+    'docs/images/matrix-en.png': {'14d46856ad9a74d1c725f5c563bff51603f18c1426e5bb1fe8c761e66e18500b'},
+    'docs/images/matrix-zh.png': {'1eddf6a62e2d21121144ac1d3434f4d3bced89229f30e7a28179f32895f1cb75'},
+    'docs/images/power-en.png': {'84ca001889c8f4df330127a90e54758de0ce300139ada4e9b62e6c5765419adb'},
+    'docs/images/power-zh.png': {'e936c86275bc78fcf81e81b2c0d598ba1daf0b5b784af567a8971ab685c2f584'},
+    'docs/images/preset-en.png': {'9c5bce9b94849dfca803ea7e604f59f2cff2e323412ea54c23a1fd4729d9243c'},
+    'docs/images/preset-zh.png': {'83a12a20359b55b9048d86bba6f80d48474c17032e66d8462216a9120edbae6a'},
+    'docs/images/rgb-en.png': {'d4afe8d32dce32480aa0240ae7a36509d9122c24226dd2eb48605b93ff443db1'},
+    'docs/images/rgb-zh.png': {'4ff1c59b0b89a9725764ef839048b44c694cc3a5b39938241442913ad79aa3c5'},
+}
 # These exact upstream copyright notices include their authors' email addresses.
 OFL = {
     '54577ea3e90abe34e1149e1defd277461e6dacd56169933e55e2021a4d353230',  # PIXEL-FONTS-OFL.txt
@@ -62,9 +75,16 @@ def matches(text, notices=False):
                 break
 
 
-def content(data):
+def content(data, name=''):
     if len(data) > MAX_BYTES:
         return [('oversize', 0)]
+    if name.lower().endswith(('.png', '.gif')):
+        magic = b'GIF89a' if name.endswith('.gif') else b'\x89PNG\r\n\x1a\n'
+        if (re.fullmatch(r'docs/images/[^/]+\.(png|gif)', name)
+                and data.startswith(magic)
+                and hashlib.sha256(data).hexdigest() in SCREENSHOTS.get(name, set())):
+            return []
+        return [('binary', 0)]
     try:
         text = data.decode('utf-8')
     except UnicodeDecodeError:
@@ -122,7 +142,7 @@ class Scan:
                 if stat.S_ISDIR(info.st_mode):
                     walk(child)
                 elif self.accept(name, stat.S_ISREG(info.st_mode), info.st_size):
-                    self.report(name, content(child.read_bytes()))
+                    self.report(name, content(child.read_bytes(), name))
         walk(folder)
 
     def history(self):
@@ -156,7 +176,7 @@ class Scan:
                 seen.add((path, blob, mode))
                 name = path.decode()
                 if self.accept(name, mode in (b'100644', b'100755'), int(size) if size.isdigit() else 0, oid):
-                    self.report(name, content(git('cat-file', 'blob', blob)), oid)
+                    self.report(name, content(git('cat-file', 'blob', blob), name), oid)
 
 
 def main():

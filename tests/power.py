@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'src'
 def load(name):
     spec=importlib.util.spec_from_file_location(name,ROOT/(name+'.py'))
     module=importlib.util.module_from_spec(spec)

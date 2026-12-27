@@ -8,7 +8,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-APP=Path(__file__).resolve().parents[1]
+APP=Path(__file__).resolve().parents[1]/'src'
 spec=importlib.util.spec_from_file_location("rgb_scenes",APP/"scenes.py")
 scenes=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(scenes)

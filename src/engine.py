@@ -34,7 +34,14 @@ ac.loader.exec_module(access)
 def licenses():
     """Read the bundled notices only on demand, without opening a device."""
     def read(name):
-        return (BASE / name).read_text(encoding='utf-8')
+        # The installer puts all notices beside the executable.
+        folder = BASE
+        if BASE.name == 'src':
+            if name == 'LICENSE':
+                folder = BASE.parent
+            elif name.endswith('.md'):
+                folder = BASE.parent / 'docs'
+        return (folder / name).read_text(encoding='utf-8')
     return dict(ok=True, gpl=read('LICENSE'), mpl=read('MPL-2.0.txt'),
                 notices=read('COPYRIGHT.md')+'\n'+read('THIRD_PARTY.md'),
                 ofl=read('PIXEL-FONTS-OFL.txt'))

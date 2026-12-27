@@ -6,7 +6,7 @@ import subprocess
 import json
 import shutil
 
-BASE=Path(__file__).resolve().parents[1]
+BASE=Path(__file__).resolve().parents[1]/'src'
 spec=util.spec_from_file_location('full_signs', BASE/'signage.py')
 s=util.module_from_spec(spec)
 spec.loader.exec_module(s)

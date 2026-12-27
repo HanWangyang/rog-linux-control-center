@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 
-spec = importlib.util.spec_from_file_location("sleep_session", Path(__file__).resolve().parents[1] / "session.py")
+spec = importlib.util.spec_from_file_location("sleep_session", Path(__file__).resolve().parents[1] / 'src' / "session.py")
 session = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(session)
 ONLY_KEYS = dict(keyboard=True, bar=False, eye=False)

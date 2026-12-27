@@ -7,7 +7,7 @@ import time
 import traceback
 from types import SimpleNamespace
 
-spec = importlib.util.spec_from_file_location('app', Path(__file__).resolve().parents[1] / 'app.py')
+spec = importlib.util.spec_from_file_location('app', Path(__file__).resolve().parents[1] / 'src' / 'app.py')
 app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)
 sandbox = tempfile.TemporaryDirectory()

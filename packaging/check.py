@@ -4,6 +4,7 @@ The AppArmor parser is only called with -Q -K. The hook tests replace it with ec
 from hashlib import sha256
 import os
 import re
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -65,7 +66,9 @@ with tempfile.TemporaryDirectory(dir=scratch) as temp:
     assert 'Icon=local.rog.Lighting' in menu.read_text() and icon.read_bytes()==(app/'rog.svg').read_bytes()
     assert (app/tray_asset).read_bytes()==icon.read_bytes() and tray_asset in (meta/'preinst').read_text()
     lid=(app/'lid-logo.svg').read_bytes()
-    source_dir=Path(__file__).resolve().parents[1]
+    repo=Path(__file__).resolve().parents[1]
+    source_dir=repo/'src'
+    source_path=runpy.run_path(str(repo/'packaging/licenses.py'))['source_path']
     assert lid==(source_dir/'lid-logo.svg').read_bytes() and lid!=icon.read_bytes()
     assert icon.read_bytes()==(source_dir/'rog.svg').read_bytes()
     # Keep the device emblem separate from the desktop, title and tray icons.
@@ -85,7 +88,7 @@ with tempfile.TemporaryDirectory(dir=scratch) as temp:
     assert b'SPDX-License-Identifier: MPL-2.0' in lid
     assert b'MPL-2.0.txt' in lid
     for name in ('MPL-2.0.txt','PIXEL-FONTS-OFL.txt','THIRD_PARTY.md','LICENSE','COPYRIGHT.md','REUSE.toml'):
-        source=Path(__file__).resolve().parents[1]/name
+        source=source_path(repo,name)
         assert (app/name).read_bytes()==source.read_bytes()
     assert doc.read_bytes()==(app/'COPYRIGHT.md').read_bytes()
     assets=re.findall(r'(?:href|src)="([^"]+)"',(app/'index.html').read_text())

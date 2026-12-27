@@ -21,7 +21,7 @@ if not sys.argv[1:]:
                             str(source),mode],env=env,check=True,timeout=15)
     sys.exit(0)
 from gi.repository import Gio,GLib
-base=source.parents[1]
+base=source.parents[1]/'src'
 spec=importlib.util.spec_from_file_location('windows_test',base/'browser.py')
 browser=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(browser)

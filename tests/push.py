@@ -11,7 +11,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[1] / 'src'
 
 
 def load(name):

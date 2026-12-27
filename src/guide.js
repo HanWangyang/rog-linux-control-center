@@ -54,7 +54,7 @@
  function agent(directory,resident=false){
    const {catalog,shared}=text;
    const location=directory?tr('本机程序目录（JSON 字符串） ', 'Local program folder (JSON string) ', 'ローカルのプログラムフォルダー（JSON 文字列） ')+JSON.stringify(directory):
-     tr('在本机找到包含 live.py 和 LIVE.md 的 rog-linux-control-center 目录。独立桌面包目录为 /opt/rog-lighting。', 'Find the rog-linux-control-center directory containing live.py and LIVE.md. The desktop package uses /opt/rog-lighting.', 'live.py と LIVE.md が入った rog-linux-control-center ディレクトリを探してください。デスクトップ版は /opt/rog-lighting にあります。');
+     tr('安装版进入 /opt/rog-lighting。源码版进入 rog-linux-control-center/src，接口文档在 ../docs/LIVE.md。', 'Use /opt/rog-lighting for an installed copy. From a checkout, use rog-linux-control-center/src and see ../docs/LIVE.md.', 'インストール版は /opt/rog-lighting を開きます。ソース版は rog-linux-control-center/src を開き、../docs/LIVE.md を参照してください。');
    const lines=[
      tr('# ROG 控制中心 · AniMe 点阵实时接口 v3', '# ROG Linux Control Center · AniMe Matrix live input v3', '# ROG コントロールセンター · AniMe マトリクス ライブ入力 v3'),
      tr('请按我另行提出的显示需求选择一种模式。以下是接口说明和示例，示例无需逐条执行。仅控制背盖白色点阵，保持 RGB、固件和电源设置不变。', 'Choose one mode for my display request. Use these examples as a reference. You do not need to run each one. Control only the white LED matrix on the lid. Leave RGB, firmware and power settings unchanged.', '別途伝える表示内容に合うモードを 1 つ選んでください。以下は仕様と使用例です。すべての例を実行する必要はありません。天板の白色 LED マトリクスのみを操作し、RGB、ファームウェア、電源設定は変更しないでください。'),

@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 
 
 def load(name):
-    source = Path(__file__).resolve().parents[1] / (name + '.py')
+    source = Path(__file__).resolve().parents[1] / 'src' / (name + '.py')
     spec = importlib.util.spec_from_file_location(name, source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

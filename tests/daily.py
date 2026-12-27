@@ -9,7 +9,7 @@ import threading
 import time
 import unittest
 
-spec = importlib.util.spec_from_file_location('resident',Path(__file__).resolve().parents[1]/'resident.py')
+spec = importlib.util.spec_from_file_location('resident',Path(__file__).resolve().parents[1] / 'src' / 'resident.py')
 r = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r)
 e, power = r.engine, r.power

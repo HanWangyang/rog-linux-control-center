@@ -11,7 +11,10 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-APP = HERE.parent
+ROOT = HERE.parent
+APP = ROOT / 'src'
+licenses = runpy.run_path(str(HERE/'licenses.py'))
+source_path = licenses['source_path']
 # The source archive also builds without a Git checkout (2026-01-01 UTC).
 DEFAULT_EPOCH = 1767225600
 FILES = ('app.py', 'app_icon.py', 'backup.py', 'backup_window.py', 'settings.js', 'engine.py', 'resident.py', 'access.py', 'startup.py', 'tray.py', 'dials.py', 'dials.js', 'gravity.py', 'gravity.js', 'pixel-font.js', 'PIXEL-FONTS-OFL.txt', 'bands.js','firmware.js', 'bridge.py', 'rog-lights.py', 'effects.py', 'session.py',
@@ -68,8 +71,8 @@ def build(output, version):
     epoch = int(timestamp)
     if subprocess.check_output(['/usr/bin/dpkg', '--print-architecture']).strip() != b'amd64':
         raise SystemExit('Only amd64 is supported.')
-    source = {name: read(APP/name) for name in FILES}
-    runpy.run_path(str(HERE/'licenses.py'))['validate'](source)
+    source = {name: read(source_path(ROOT,name)) for name in FILES}
+    licenses['validate'](source)
     tray_asset = runpy.run_path(str(APP/'app_icon.py'))['tray_filename'](source['rog.svg'])
     source[tray_asset] = source['rog.svg']
     for name, body in source.items():

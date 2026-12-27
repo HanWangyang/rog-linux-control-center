@@ -20,7 +20,7 @@ if len(sys.argv) == 1:
         root = Path(tmp)
         for name in ('tray.py', 'resident.py', 'backup.py', 'power.py', 'engine.py',
                      'startup.py', 'bridge.py', 'dials.py', 'rog.svg', 'app_icon.py'):
-            shutil.copy(HERE.parents[1]/name, root)
+            shutil.copy(HERE.parents[1]/'src'/name, root)
         with (root/'startup.py').open('a') as stub:
             stub.write('\ndef host_issue(): return ""\n')
         shutil.copy(HERE, root/'test.py')

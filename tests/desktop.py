@@ -1,7 +1,7 @@
 """Exercise WebKit -> native dispatch -> validation in an isolated desktop; no pkexec."""
 import json,sys,tempfile,traceback,importlib.util
 from pathlib import Path
-B=Path(__file__).resolve().parents[1]
+B=Path(__file__).resolve().parents[1]/'src'
 spec=importlib.util.spec_from_file_location('app',B/'app.py')
 a=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a)

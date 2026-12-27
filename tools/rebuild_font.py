@@ -7,7 +7,7 @@ import io
 from pathlib import Path
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]/'src'
 VERSION = "2026.11.10"
 # SHA-256 of the original release ZIPs, not the individual BDF files.
 SOURCES = {

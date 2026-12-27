@@ -6,7 +6,7 @@ import dbus, dbus.service, dbus.mainloop.glib
 from gi.repository import Gio, GLib
 from types import SimpleNamespace
 from unittest.mock import Mock
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[1]/'src'
 # The harness never uses the user's login session or gsettings database.
 import sys, subprocess
 if len(sys.argv)==1:

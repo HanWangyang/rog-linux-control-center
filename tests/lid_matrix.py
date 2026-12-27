@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / 'src'
 spec = importlib.util.spec_from_file_location("lid_session", ROOT / "session.py")
 session = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(session)
