@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+profile=/etc/apparmor.d/local.rog.Lighting
+[ "$1" = remove ] || exit 0
+cleanup=/opt/rog-lighting/cleanup-lights
+# Bind the root-only uninstaller to the exact ELF in this version of the package.
+for path in /opt /opt/rog-lighting "$cleanup"; do
+    if [ -L "$path" ] || [ "$(find "$path" -maxdepth 0 -uid 0 ! -perm /6022 -print)" != "$path" ]; then
+        echo "rog-linux-control-center: unsafe cleanup path, removal stopped" >&2
+        exit 1
+    fi
+done
+if [ ! -f "$cleanup" ] || [ ! -x "$cleanup" ] || ! echo "@CLEANUP_HASH@  $cleanup" | sha256sum --status -c; then
+    echo "rog-linux-control-center: cleanup executable changed, removal stopped" >&2
+    exit 1
+fi
+loaded=no
+if grep -q '^local\.rog\.Lighting ' /sys/kernel/security/apparmor/profiles; then
+    # Do not ask the parser to read an altered profile on removal.
+    if [ -L "$profile" ] || ! echo "@PROFILE_HASH@  $profile" | sha256sum --status -c; then
+        echo "rog-linux-control-center: profile changed, removal stopped" >&2
+        exit 1
+    fi
+    loaded=yes
+fi
+"$cleanup"
+if [ "$loaded" = yes ]; then
+    /usr/sbin/apparmor_parser -K -R "$profile"
+fi

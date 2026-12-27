@@ -1,0 +1,20 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ROG 控制中心
+Name[zh_CN]=ROG 控制中心
+Name[zh_TW]=ROG 控制中心
+Name[en]=ROG Linux Control Center
+Name[ja]=ROG コントロールセンター
+Comment=管理 RGB 灯光、AniMe 点阵、电源与合盖动作
+Comment[zh_TW]=管理 RGB 燈光、AniMe 點陣、電源與闔蓋動作
+Comment[en]=Manage RGB lighting, AniMe Vision, power and lid actions
+Comment[ja]=RGB ライト、AniMe Vision、電源とカバーの動作を設定
+Exec=/usr/bin/rogcc
+Icon=local.rog.Lighting
+Categories=Settings;HardwareSettings;
+Keywords=ROG;Linux;Control Center;rogcc;Aura;AniMe;Lighting;灯光;键盘;枪神;
+Keywords[zh_TW]=ROG;Linux;Control Center;rogcc;Aura;AniMe;Lighting;燈光;鍵盤;
+Terminal=false
+StartupNotify=true
+StartupWMClass=local.rog.Lighting

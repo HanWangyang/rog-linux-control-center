@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>弯刃</title>
+  <defs>
+    <linearGradient id="blade" x1="0" y1="0" x2="0.36" y2="1">
+      <stop stop-color="#ff6671"/><stop offset=".42" stop-color="#ff3e52"/><stop offset="1" stop-color="#f41636"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" d="M1 52 25 64 64 32Q70 27 83 24L126 13 100 36 74 43 36 73Q26 81 34 108L14 83Z" fill="url(#blade)"/>
+  <path fill-rule="evenodd" d="M38 88 111 43 82 97 72 103Z" fill="#ff2446"/>
+  <path fill-rule="evenodd" d="M38 88 79 77 72 103Z" fill="#ff5063"/>
+</svg>

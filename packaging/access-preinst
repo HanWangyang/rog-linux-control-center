@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+fail() {
+  echo "local-rog-lighting-access: refusing unmanaged path $1" >&2
+  exit 1
+}
+trusted() {
+  [ ! -L "$1" ] && [ -z "$(find "$1" -maxdepth 0 \( ! -uid 0 -o -perm /022 \) -print)" ] || fail "$1"
+}
+case "$1" in install|upgrade) ;; *) exit 0 ;; esac
+for dir in /usr /usr/lib /usr/share /usr/share/polkit-1 /usr/share/polkit-1/actions /usr/share/polkit-1/rules.d; do
+  [ -d "$dir" ] || fail "$dir"
+  trusted "$dir"
+done
+[ "$(id -u @ACCOUNT@)" = @UID@ ] || fail 'desktop account'
+dir=/usr/lib/rog-lighting-access
+for entry in "$dir" /usr/share/polkit-1/actions/local.rog.lighting.hardware.policy /usr/share/polkit-1/rules.d/48-local.rog.lighting.hardware.rules; do
+  if [ "$1" = install ]; then
+    if [ -L "$entry" ] || [ -e "$entry" ]; then fail "$entry"; fi
+  else
+    trusted "$entry"
+    if [ "$entry" = "$dir" ]; then
+      [ -d "$dir" ] || fail "$dir"
+      [ -z "$(find "$dir" -mindepth 1 \( ! -type f -o ! -uid 0 -o -perm /022 \) -print)" ] || fail "$dir"
+    else
+      [ -f "$entry" ] || fail "$entry"
+    fi
+  fi
+done

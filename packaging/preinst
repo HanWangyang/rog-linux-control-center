@@ -1,0 +1,86 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+app=/opt/rog-lighting
+profile=/etc/apparmor.d/local.rog.Lighting
+
+refuse() {
+    echo "rog-linux-control-center: refusing an unexpected installation path or existing file: $1" >&2
+    exit 1
+}
+trusted_dir() {
+    [ -d "$1" ] && [ ! -L "$1" ] && [ "$(find "$1" -maxdepth 0 -uid 0 ! -perm /022 -print)" = "$1" ] || refuse "$1"
+}
+trusted_file() {
+    [ -f "$1" ] && [ ! -L "$1" ] && [ "$(find "$1" -maxdepth 0 -uid 0 ! -perm /6022 -print)" = "$1" ] || refuse "$1"
+}
+absent() {
+    if [ -e "$1" ] || [ -L "$1" ]; then refuse "$1"; fi
+}
+
+case "$1" in
+    install|upgrade) ;;
+    *) exit 0 ;;
+esac
+# dpkg can remove the empty parent after uninstalling the last /opt package.
+# Validate it whenever present, including dangling symlinks. dpkg creates it
+# from the archive on a fresh installation.
+f=opt
+if [ -e "/$f" ] || [ -L "/$f" ]; then trusted_dir "/$f"; fi
+trusted_dir /etc/apparmor.d
+trusted_dir /usr
+trusted_dir /usr/bin
+trusted_dir /usr/share
+trusted_dir /usr/share/doc
+f=usr/share/doc/rog-linux-control-center
+if [ -e "/$f" ] || [ -L "/$f" ]; then trusted_dir "/$f"; fi
+trusted_dir /usr/share/polkit-1
+trusted_dir /usr/share/polkit-1/actions
+trusted_dir /usr/share/polkit-1/rules.d
+trusted_dir /usr/share/applications
+trusted_dir /usr/share/icons/hicolor/scalable/apps
+# dpkg calls preinst install on a rename. Only an installed, owning predecessor
+# may use the upgrade path. Its unmodified manifest is still required below.
+if [ "$1" = install ] && [ -e "$app" ]; then
+    owner=$(dpkg-query -S /opt/rog-lighting/SHA256SUMS 2>/dev/null || :)
+    [ "$owner" = 'local-rog-lighting: /opt/rog-lighting/SHA256SUMS' ] || refuse "$app"
+    status=$(dpkg-query -W -f='${Status} ${Version}' local-rog-lighting)
+    case "$status" in
+        "install ok installed "*|"hold ok installed "*) ;;
+        *) refuse "$app" ;;
+    esac
+    dpkg --compare-versions "${status##* }" lt 1.19.0 || refuse "$app"
+    set -- upgrade
+fi
+case "$1" in
+    install)
+        absent "$app"
+        absent "$profile"
+        if grep -q '^local\.rog\.Lighting ' /sys/kernel/security/apparmor/profiles; then
+            refuse 'local.rog.Lighting'
+        fi
+        ;;
+    upgrade)
+        trusted_dir "$app"
+        for f in "$profile" "$app/SHA256SUMS" "$app/roglighting"; do
+            trusted_file "$f"
+        done
+        (cd / && sha256sum --strict --check --status opt/rog-lighting/SHA256SUMS) || refuse "$app"
+        # New filenames in a later version must not overwrite unmanaged files.
+        for f in @PAYLOAD@; do
+            if [ -e "$app/$f" ] || [ -L "$app/$f" ]; then
+                trusted_file "$app/$f"
+                grep -Fqx "$(sha256sum "$app/$f" | cut -c1-64)  opt/rog-lighting/$f" "$app/SHA256SUMS" || refuse "$app/$f"
+            fi
+        done
+        ;;
+esac
+# Older releases did not own these paths. Never replace a foreign policy.
+for f in usr/bin/rogcc usr/share/doc/rog-linux-control-center/copyright usr/share/applications/local.rog.Lighting.desktop usr/share/icons/hicolor/scalable/apps/local.rog.Lighting.svg usr/share/polkit-1/actions/local.rog.lighting.account.policy; do
+    if [ "$1" = upgrade ] && [ -f "/$f" ] && [ ! -L "/$f" ]; then
+        trusted_file "/$f"
+        grep -Fqx "$(sha256sum "/$f" | cut -c1-64)  $f" "$app/SHA256SUMS" || refuse "/$f"
+    else
+        absent "/$f"
+    fi
+done

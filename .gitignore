@@ -1,0 +1,27 @@
+# Python and test tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+
+# Local build output and test artifacts
+*.deb
+*.log
+*.zip
+/build/
+/dist/
+
+# Desktop settings, backups and personal environment
+.env
+.env.*
+/.config/
+/presets.json
+/startup.json
+/power.json
+/backups/
+
+/previous-settings.json
+/damaged-*/
+/ROG-Lighting-*.json
+/rog-linux-control-center-*.json
