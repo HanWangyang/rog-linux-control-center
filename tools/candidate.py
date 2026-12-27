@@ -87,7 +87,7 @@ def main():
         verify('packaging/check_lifecycle.py',package)
         version=run('dpkg-deb','-f',package,'Version',capture=True).decode().strip()
         check(re.fullmatch(r'\d+\.\d+\.\d+',version), 'Unexpected version.')
-        for file in ('README.md','README.zh-CN.md','docs/GUIDE.md','docs/INSTALL.md',
+        for file in ('README.md','docs/README.en.md','docs/GUIDE.md','docs/INSTALL.md',
                      'docs/INSTALL.zh-CN.md','src/index.html','src/locale.js','CHANGELOG.md','packaging/README.md'):
             check(version in (source/file).read_text(), 'Version mismatch in '+file)
         verify('packaging/check_reproducible.py','--compare',package)

@@ -22,6 +22,11 @@ MAX_BYTES = 8 * 1024 * 1024
 # SHA-256. Keep earlier digests for the same path to verify published history.
 SCREENSHOTS = {
     'docs/images/lighting.gif': {'d8fdb1350b7056cb0ba0674c332620a711628339699ac6f4bf418d57de891808'},
+    'docs/images/matrix-sand.gif': {'dfad7607da60ba4eef3e74e557168804c8eeb8061fa170dccd4cffff9ae60cc5'},
+    'docs/images/presets.gif': {'bbdb8516104915cde2145daf0dd945b5f1e168312929306ecb06fd3917cffd70'},
+    'docs/images/stars.gif': {'55215012adb30c779566546f36c671cd21f8856a0b2720594d03b91a91880dbb'},
+    'docs/images/vortex.gif': {'db58ae8275934d821a96dca17f1121512f7fdea6cb8899152c15420b69af6c18'},
+    'docs/images/wings.gif': {'793f952ff20bb991daca7bc3a487818b6b9d8e8942ad587bdd7c3e7f1d8ab2ff'},
     'docs/images/matrix-en.png': {'14d46856ad9a74d1c725f5c563bff51603f18c1426e5bb1fe8c761e66e18500b'},
     'docs/images/matrix-zh.png': {'1eddf6a62e2d21121144ac1d3434f4d3bced89229f30e7a28179f32895f1cb75'},
     'docs/images/power-en.png': {'84ca001889c8f4df330127a90e54758de0ce300139ada4e9b62e6c5765419adb'},

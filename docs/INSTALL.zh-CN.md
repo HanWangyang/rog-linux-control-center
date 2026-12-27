@@ -1,40 +1,45 @@
 # 安装 ROG 控制中心
 
-[项目首页](../README.zh-CN.md) · [English](INSTALL.md) / 简体中文 · [升级](#upgrade) · [卸载](#uninstall)
+[项目首页](../README.md) · [English](INSTALL.md) / 简体中文 · [升级](#upgrade) · [卸载](#uninstall)
 
-**适用环境**　Ubuntu 24.04 LTS（amd64）、GNOME 桌面、ROG Strix SCAR 18 **G835LW**。
+**实测环境**　ROG Strix SCAR 18 **G835LW**、Ubuntu 24.04 LTS（amd64）、GNOME 桌面。其他主板或无法识别的机型仅可预览。
 
-打开终端，核对主板型号和系统架构。
+<a id="package" name="package"></a>
+
+## 下载并安装
+
+**[下载 1.24.3 预发布版 DEB](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/rog-linux-control-center-1.24.3.deb)** · [发布说明](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1)
+
+在下载目录中右键选择「在终端打开」，运行下面这条命令。APT 会一并安装缺少的依赖。
+
+```bash
+sudo apt install ./rog-linux-control-center-1.24.3.deb
+```
+
+<details>
+<summary>可选 · 安装前校验下载文件</summary>
+
+将同一版本的 [SHA256SUMS](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.24.3-preview.1/SHA256SUMS) 保存到 DEB 所在文件夹，运行以下命令。
+
+```bash
+sha256sum --check --strict --ignore-missing SHA256SUMS
+```
+
+找到 DEB 文件名，确认后面显示 `OK` 或「成功」。如果校验失败或结果里没有该文件，请暂停安装并重新下载。
+
+</details>
+
+<details>
+<summary>怎么查看主板型号和系统架构？</summary>
 
 ```bash
 cat /sys/class/dmi/id/board_name
 dpkg --print-architecture
 ```
 
-预期依次显示 `G835LW` 和 `amd64`。如果主板型号不匹配或无法识别，应用只提供预览，不访问灯控设备，也不接管合盖。
+实测机型依次显示 `G835LW` 和 `amd64`。如果主板型号不匹配或无法识别，应用不会访问灯控设备或接管合盖。
 
-<a id="package" name="package"></a>
-
-## 下载并安装
-
-打开 [1.24.3 首个预发布版](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.24.3-preview.1)，展开 **Assets**，将这两个文件下载到同一个空文件夹。
-
-- `rog-linux-control-center-1.24.3.deb`　桌面安装包
-- `SHA256SUMS`　校验清单
-
-安装无需下载 ZIP。若预发布版暂时无法访问，也可以[从源码构建](#build)。
-
-先核对下载页面的仓库和版本，再在该文件夹中打开终端，检查下载的文件是否有变化。
-
-```bash
-sha256sum --check --strict --ignore-missing SHA256SUMS
-```
-
-确认结果中 **DEB 文件名**后显示 `OK` 或「成功」，再安装。APT 会一并安装缺少的运行依赖。
-
-```bash
-sudo apt install ./rog-linux-control-center-1.24.3.deb
-```
+</details>
 
 <a id="first-run" name="first-run"></a>
 

@@ -62,7 +62,7 @@
 
 保存草稿，关闭旧版窗口，从托盘退出。核对安装包的来源和内容，在普通桌面终端选择以下一种安装方式，根据系统提示认证。升级时保留已有授权、预设和启动记录。
 
-推荐使用 APT 安装上一步构建的包，以便一并安装缺少的依赖。使用预发布的 DEB 时，请按[下载与校验步骤](../docs/INSTALL.zh-CN.md#package)操作。
+推荐使用 APT 安装上一步构建的包，以便一并安装缺少的依赖。使用预发布的 DEB 时，请按[下载安装步骤](../docs/INSTALL.zh-CN.md#package)操作。
 
 ```bash
 sudo apt install ../rog-linux-control-center.deb
