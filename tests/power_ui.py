@@ -7,7 +7,7 @@ import traceback
 from types import SimpleNamespace
 
 def module(name):
-    path=Path(__file__).resolve().parents[1]/(name+'.py')
+    path=Path(__file__).resolve().parents[1]/'src'/(name+'.py')
     spec=importlib.util.spec_from_file_location(name,path)
     obj=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(obj)

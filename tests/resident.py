@@ -28,8 +28,8 @@ if sys.argv[1:2] == ['child']:
 if len(sys.argv) == 1:
     # Only the private copy has an access module pointing to the fake transport.
     # The desktop bus, user profile, display and session manager are not inherited.
-    src = HERE.parents[1]
-    with tempfile.TemporaryDirectory(dir=src.parent) as tmp:
+    src = HERE.parents[1] / 'src'
+    with tempfile.TemporaryDirectory(dir=src.parents[1]) as tmp:
         root = Path(tmp)
         for script in ('tray.py', 'resident.py', 'power.py', 'engine.py', 'startup.py', 'bridge.py', 'dials.py', 'rog.svg', 'app_icon.py'):
             shutil.copy(src/script, root)

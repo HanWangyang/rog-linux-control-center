@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 import uuid
 
 
-base = Path(__file__).resolve().parents[1]
+base = Path(__file__).resolve().parents[1] / 'src'
 spec = importlib.util.spec_from_file_location('app', base/'app.py')
 app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)

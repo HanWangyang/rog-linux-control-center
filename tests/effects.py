@@ -5,7 +5,7 @@ import struct
 import unittest
 from unittest.mock import patch
 
-APP = Path(__file__).resolve().parents[1]
+APP = Path(__file__).resolve().parents[1] / 'src'
 
 
 def load(name):

@@ -7,7 +7,7 @@ import tempfile
 import time
 import traceback
 
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[1]/'src'
 spec=importlib.util.spec_from_file_location('app',root/'app.py')
 app=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)

@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / 'src'
 spec = util.spec_from_file_location('bands_fx',ROOT/'effects.py')
 fx = util.module_from_spec(spec)
 spec.loader.exec_module(fx)

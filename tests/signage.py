@@ -9,7 +9,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-BASE=Path(__file__).resolve().parents[1]
+BASE=Path(__file__).resolve().parents[1]/'src'
 spec=importlib.util.spec_from_file_location('signage_render', BASE/'signage.py')
 s=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(s)

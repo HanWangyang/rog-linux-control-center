@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 def inputs(spec):
     # Explicitly stage only the desktop package inputs. A checkout can also
     # contain local backups, test logs or account-specific helper packages.
-    files = [HERE.parent/name for name in spec['FILES']]
+    files = [spec['source_path'](HERE.parent,name) for name in spec['FILES']]
     files += [HERE/name for name in (
         'build.py', 'licenses.py', 'launcher.c', 'account-lights.c', 'account.policy', 'rogcc',
         spec['PROFILE'], spec['PROFILE'] + '.desktop', 'preinst', 'postinst', 'prerm',

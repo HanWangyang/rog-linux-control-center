@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import unittest
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[1] / 'src'
 spec = importlib.util.spec_from_file_location('lighting_gravity', BASE/'gravity.py')
 g = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)

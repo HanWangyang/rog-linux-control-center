@@ -9,7 +9,8 @@ base = Path(__file__).resolve().parents[1]
 check = runpy.run_path(str(base/'packaging/licenses.py'))
 validate = check['validate']
 check_tree = check['check_tree']
-original = {name: (base/name).read_bytes() for name in check['NOTICES']}
+source_path = check['source_path']
+original = {name: source_path(base,name).read_bytes() for name in check['NOTICES']}
 validate(original)
 
 
@@ -34,16 +35,18 @@ reject(validate, {**original, 'lid-logo.svg': b'<html/>'})
 
 with tempfile.TemporaryDirectory() as temp:
     root = Path(temp)
+    (root/'src').mkdir()
+    (root/'docs').mkdir()
     for name, data in original.items():
-        (root/name).write_bytes(data)
+        source_path(root,name).write_bytes(data)
     art = b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M1 2 L3 4"/></svg>'
     for name in check['ARTWORK']:
-        (root/name).write_bytes(art)
+        (root/'src'/name).write_bytes(art)
     for name in ('pixel-font.js', 'session.py', 'ui.js'):
-        (root/name).touch()
+        (root/'src'/name).touch()
     check_tree(root)
-    lid = (base/'lid-logo.svg').read_bytes()
-    (root/'lid-logo.svg').write_bytes(lid)
+    lid = (base/'src/lid-logo.svg').read_bytes()
+    (root/'src/lid-logo.svg').write_bytes(lid)
     check_tree(root)
     # Re-serialization strips the attribution comment. Relabeling the path
     # or changing whitespace must not turn it into an application icon.
@@ -54,17 +57,17 @@ with tempfile.TemporaryDirectory() as temp:
     for path in shape.findall('.//{*}path'):
         path.set('d', path.get('d').replace(' ', '  '))
     reject(validate, {**original, 'renamed.svg': ElementTree.tostring(shape)})
-    (root/'rog.svg').write_bytes(lid)
+    (root/'src/rog.svg').write_bytes(lid)
     reject(check_tree, root)
-    (root/'rog.svg').write_bytes(art)
-    (root/'lid-logo.svg').unlink()
+    (root/'src/rog.svg').write_bytes(art)
+    (root/'src/lid-logo.svg').unlink()
     reject(check_tree, root)
-    (root/'lid-logo.svg').write_bytes(art)
+    (root/'src/lid-logo.svg').write_bytes(art)
     metadata = root/'REUSE.toml'
     for bad_map in (original['REUSE.toml'].replace(b'OFL-1.1', b'GPL-3.0-only'),
                     original['REUSE.toml'].replace(b'MPL-2.0', b'GPL-3.0-only'),
-                    original['REUSE.toml'].replace(b'"lid-logo.svg"', b'"missing.svg"'),
-                    original['REUSE.toml'].replace(b'"ui.js"', b'"*.js"')):
+                    original['REUSE.toml'].replace(b'"src/lid-logo.svg"', b'"missing.svg"'),
+                    original['REUSE.toml'].replace(b'"src/ui.js"', b'"src/*.js"')):
         metadata.write_bytes(bad_map)
         reject(check_tree, root)
     metadata.write_bytes(original['REUSE.toml'])

@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-BASE=Path(__file__).resolve().parents[1]
+BASE=Path(__file__).resolve().parents[1]/'src'
 
 def load(name):
     spec=importlib.util.spec_from_file_location(name,BASE/(name+'.py'))

@@ -31,14 +31,16 @@ Name=仅预览灯效
 Exec=/usr/bin/python3 -I -B "{base}/app.py" --preview
 """
 prior=link.replace('/app.py"', '/start.py"')
+known = {template.replace(str(base),str(folder)).encode()
+         for template in (link,prior) for folder in (base,base.parent)}
 if entry.is_symlink() or (entry.exists() and (not entry.is_file() or
-        entry.read_bytes() not in (link.encode(),prior.encode()))):
+        entry.read_bytes() not in known)):
     sys.exit('已存在来自其他位置的同名入口，未做改动。')
 installed=Path('/usr/share/applications')/entry.name
 if sys.argv[1]=='add':
     binary=Path('/usr/bin/rogcc')
     if (not installed.is_file() or installed.is_symlink() or installed.stat().st_uid!=0 or
-            installed.read_bytes()!=(base/'packaging'/entry.name).read_bytes() or
+            installed.read_bytes()!=(base.parent/'packaging'/entry.name).read_bytes() or
             not binary.is_file() or binary.is_symlink() or binary.stat().st_uid!=0 or
             not os.access(binary,os.X_OK)):
         sys.exit('请先安装对应的桌面包 rog-linux-control-center.deb。原有菜单未改动。')

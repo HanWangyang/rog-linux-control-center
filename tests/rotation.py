@@ -10,7 +10,7 @@ import time
 import traceback
 from unittest.mock import patch
 
-BASE=Path(__file__).resolve().parents[1]
+BASE=Path(__file__).resolve().parents[1]/'src'
 
 
 def module(name):
@@ -219,7 +219,7 @@ def test():
         root=Path(tmp)
         def fake(cmd,**kw):
             assert cmd[0]=='/usr/bin/pkexec'
-            return child(['/usr/bin/python3','-I','-S','-B',str(BASE/'tests/session.py'),'child',str(root/'pipe')],**kw)
+            return child(['/usr/bin/python3','-I','-S','-B',str(Path(__file__).resolve().with_name('session.py')),'child',str(root/'pipe')],**kw)
         app.engine.STATE=root/'cfg'/'rog-lighting'/'presets.json'
         base=dict(target='matrix',brightness=3)
         old=dict(base,mode='playlist',order='random',interval=7,items=[

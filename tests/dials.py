@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'src'
 spec=util.spec_from_file_location('dial_module',ROOT/'dials.py')
 dial=util.module_from_spec(spec)
 spec.loader.exec_module(dial)

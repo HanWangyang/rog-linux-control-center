@@ -20,6 +20,13 @@ ARTWORK = ('rog.svg', 'lid-logo.svg')
 LID_PATH = '4eb07f1e80068a3bcb0210c352e9ec4fe3a1f83f91670a4060df3958a84a78d5'
 
 
+def source_path(root, name):
+    """Map a flat package filename to its location in a source checkout."""
+    if name in ('LICENSE', 'REUSE.toml'):
+        return root/name
+    return root/('docs' if name.endswith('.md') else 'src')/name
+
+
 def check_artwork(name, data):
     try:
         svg = ElementTree.fromstring(data)
@@ -69,15 +76,22 @@ def check_tree(root):
             raise ValueError(f'Unexpected symlink: {name}')
         if p.is_file():
             files[name] = p
-    inputs = set(NOTICES) | set(ARTWORK) | {name for name in files if name.endswith('.svg')}
-    table = validate({name: files[name].read_bytes() for name in inputs})
+    inputs = {name: source_path(root, name) for name in (*NOTICES, *ARTWORK)}
+    for name, path in files.items():
+        if name.endswith('.svg') and path not in inputs.values():
+            check_artwork(name, path.read_bytes())
+    if not all(p.is_file() for p in inputs.values()):
+        raise ValueError('Missing required source asset or notice')
+    table = validate({name: path.read_bytes() for name, path in inputs.items()})
+    third_party = {source_path(root, name).relative_to(root).as_posix(): license_id
+                   for name, license_id in THIRD_PARTY.items()}
     if table['version'] != 1:
         raise ValueError('Unsupported license map format')
-    for name in (files.keys() | THIRD_PARTY.keys()) - {'LICENSE', 'MPL-2.0.txt', 'REUSE.toml'}:
+    for name in (files.keys() | third_party.keys()) - {'LICENSE', 'src/MPL-2.0.txt', 'REUSE.toml'}:
         # This project's annotations use only single-directory globs.
         matches = [row for row in table['annotations'] if any(
             name.count('/') == pat.count('/') and fnmatchcase(name, pat) for pat in row['path'])]
-        expected = THIRD_PARTY.get(name, 'GPL-3.0-only')
+        expected = third_party.get(name, 'GPL-3.0-only')
         if (name not in files or len(matches) != 1 or not matches[0].get('SPDX-FileCopyrightText')
                 or matches[0]['SPDX-License-Identifier'] != expected):
             raise ValueError(f'Check file and license for {name}, expected {expected}')

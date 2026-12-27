@@ -1,11 +1,10 @@
 from pathlib import Path
 import json, importlib.util, http.client, threading, time, socket, types
-here=Path(__file__).resolve().parent
-base=here.parent
+base=Path(__file__).resolve().parents[1]/'src'
 def module(path):
  spec=importlib.util.spec_from_file_location('testlib'+path.stem,path)
  a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a);return a
-b=module(here.parent/'browser.py')
+b=module(base/'browser.py')
 bridge=module(base/'bridge.py')
 bridge.status=lambda:dict(aura=True,matrix=True,brightness=3)
 class Device:

@@ -24,7 +24,7 @@ if sys.argv[1:] != ['--isolated'] or not os.getenv('DBUS_SESSION_BUS_ADDRESS'):
 
 from gi.repository import Gio, GLib
 
-spec = importlib.util.spec_from_file_location('tray', HERE.parents[1]/'tray.py')
+spec = importlib.util.spec_from_file_location('tray', HERE.parents[1] / 'src' / 'tray.py')
 t = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(t)
 bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
@@ -70,7 +70,7 @@ with tempfile.TemporaryDirectory() as tmp:
     os.environ['XDG_DATA_HOME'] = str(root/'data')
     (config/'rog-lighting').mkdir(parents=True)
     for filename in ('tray.py', 'rog.svg', 'app_icon.py'):
-        shutil.copy(HERE.parents[1]/filename, root)
+        shutil.copy(HERE.parents[1]/'src'/filename, root)
     default_icon = root/t.artwork.tray_filename((root/'rog.svg').read_bytes())
     shutil.copy(root/'rog.svg', default_icon)
     (root/'startup.py').write_text('def host_issue(): return ""\n')

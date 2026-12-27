@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[1] / 'src'
 WAVE = dict(target='aura', mode='wave', speed=3, direction='up', brightness=2, color='#00CC99')
 ART = dict(target='matrix', mode='custom', brightness=1, pixels='ab'+'00'*809)
 
@@ -39,7 +39,7 @@ class Restart(unittest.TestCase):
         def launch(cmd, **kwargs):
             self.assertEqual(cmd, ['/usr/bin/pkexec','--disable-internal-agent',
                 '/usr/bin/python3','-I','-B','-S',str(BASE/'session.py')])
-            return popen(['/usr/bin/python3','-I','-B','-S',str(BASE/'tests/session.py'),
+            return popen(['/usr/bin/python3','-I','-B','-S',str(Path(__file__).resolve().with_name('session.py')),
                           'child', str(self.hid)], **kwargs)
         self.enterContext(patch.object(subprocess, 'Popen', side_effect=launch))
 

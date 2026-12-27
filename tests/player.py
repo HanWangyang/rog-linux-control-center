@@ -10,7 +10,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-BASE=Path(__file__).resolve().parents[1]
+BASE=Path(__file__).resolve().parents[1]/'src'
 
 
 def load(name):
@@ -68,7 +68,7 @@ class Player(unittest.TestCase):
 
         def launch(cmd,**options):
             self.assertEqual(cmd[0],'/usr/bin/pkexec')
-            return popen(['/usr/bin/python3','-I','-B','-S',str(BASE/'tests/session.py'),
+            return popen(['/usr/bin/python3','-I','-B','-S',str(Path(__file__).resolve().with_name('session.py')),
                           'child',str(self.fake)],**options)
         self.enterContext(patch.object(subprocess,'Popen',side_effect=launch))
         self.session=self.app.DeviceSession()

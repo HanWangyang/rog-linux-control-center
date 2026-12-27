@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 HERE=Path(__file__).resolve().parent
-BASE=HERE.parent
+BASE=HERE.parent/'src'
 spec=importlib.util.spec_from_file_location('access',BASE/'access.py')
 a=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a)
@@ -50,7 +50,7 @@ Description: G835LW lighting access for local active desktop {account} (uid {uid
         licenses = runpy.run_path(str(HERE/'licenses.py'))
         files = {}
         for name in dict.fromkeys((*a.PAYLOAD, *licenses['NOTICES'])):
-            p=BASE/name
+            p=licenses['source_path'](HERE.parent,name)
             if p.is_symlink() or not p.is_file():raise ValueError(name)
             files[name] = p.read_bytes()
         licenses['validate'](files)

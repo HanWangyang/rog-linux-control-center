@@ -11,7 +11,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 from contextlib import ExitStack
-APP = Path(__file__).resolve().parents[1]
+APP = Path(__file__).resolve().parents[1] / 'src'
 spec = importlib.util.spec_from_file_location('bridge', APP/'bridge.py')
 bridge = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bridge)

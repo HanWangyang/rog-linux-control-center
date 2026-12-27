@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import traceback
 from unittest.mock import patch
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'src'
 spec=importlib.util.spec_from_file_location('app',ROOT/'app.py')
 app=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)

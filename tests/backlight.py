@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 
-base = Path(__file__).resolve().parents[1]
+base = Path(__file__).resolve().parents[1] / 'src'
 spec = importlib.util.spec_from_file_location("lighting_session", base / "session.py")
 session = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(session)

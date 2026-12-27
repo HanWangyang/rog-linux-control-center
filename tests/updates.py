@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys,os,importlib.util,tempfile,time
-base=Path(__file__).resolve().parents[1]
+base=Path(__file__).resolve().parents[1]/'src'
 def load(name):
  spec=importlib.util.spec_from_file_location(name,base/(name+'.py'))
  m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)

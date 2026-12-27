@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-spec = util.spec_from_file_location("rgb", Path(__file__).resolve().parents[1] / "scenes.py")
+spec = util.spec_from_file_location("rgb", Path(__file__).resolve().parents[1] / 'src' / "scenes.py")
 rgb = util.module_from_spec(spec)
 spec.loader.exec_module(rgb)
 

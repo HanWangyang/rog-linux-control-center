@@ -13,8 +13,9 @@ import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
-APP=Path(__file__).resolve().parents[1]
-PACK=APP/'packaging'
+ROOT=Path(__file__).resolve().parents[1]
+APP=ROOT/'src'
+PACK=ROOT/'packaging'
 UID=os.getuid()
 USER=pwd.getpwuid(UID).pw_name
 spec=importlib.util.spec_from_file_location('lighting_access',APP/'access.py')
@@ -60,7 +61,12 @@ class Access(unittest.TestCase):
             self.assertEqual(owner,'root/root')
             self.assertIn(mode,('drwxr-xr-x','-rwxr-xr-x','-rw-r--r--'))
         for name in set(a.PAYLOAD)|notices:
-            self.assertEqual((self.folder/name).read_bytes(),(APP/name).read_bytes())
+            source = APP
+            if name in {'LICENSE', 'REUSE.toml'}:
+                source = ROOT
+            elif name in {'COPYRIGHT.md', 'THIRD_PARTY.md'}:
+                source = ROOT/'docs'
+            self.assertEqual((self.folder/name).read_bytes(), (source/name).read_bytes())
         self.assertEqual(json.loads((self.folder/'installed.json').read_bytes()),
                          dict(uid=UID,abi=1,digest=a.digest(APP)))
 
