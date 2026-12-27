@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ROG 控制中心</title>
+<link rel="icon" href="rog.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pixels.css">
+<script src="taiwan.js" defer></script>
+<script src="locale.js" defer></script>
+<script src="deck.js" defer></script>
+<script src="art.js" defer></script>
+<script src="pixels.js" defer></script>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="power.css">
+<script src="scenes.js" defer></script>
+<script src="dials.js" defer></script>
+<script src="gravity.js" defer></script>
+<script src="pixel-font.js" defer></script>
+<script src="bands.js" defer></script>
+<script src="firmware.js" defer></script>
+<script src="signage.js" defer></script>
+<script src="studio.js" defer></script>
+<script src="guide.js" defer></script>
+<script src="power.js" defer></script>
+<script src="queue.js" defer></script>
+<script src="settings.js" defer></script>
+<script src="ui.js" defer></script>
+</head>
+<body>
+<main id="shell">
+<header>
+  <div class="brand"><img src="rog.svg" alt="ROG"><h1 title="ROG 控制中心 1.24.3">控制中心</h1></div>
+  <nav aria-label="灯光区域">
+    <button data-page="aura"><i data-icon="keyboard"></i>RGB 灯光</button>
+    <button data-page="matrix"><i data-icon="matrix"></i>AniMe 点阵</button>
+    <button data-page="power"><i data-icon="lid"></i>电源与合盖</button>
+  </nav>
+  <div class="header-actions">
+    <button id="dark" class="quiet" hidden><i data-icon="dark"></i><span></span></button>
+    <button id="library" class="quiet"><i data-icon="bookmark"></i><span class="caption">我的预设</span><span class="count" hidden></span></button>
+    <div id="options">
+     <button type="button" id="settings" class="icon-btn" aria-label="设置" aria-expanded="false" aria-controls="settings-panel"><i data-icon="settings"></i></button>
+     <div id="settings-panel" hidden>
+    <div class="locale-select">
+     <select id="language" aria-label="语言" hidden><option lang="zh-CN" value="zh-CN">简体中文</option><option lang="zh-TW" value="zh-TW" data-short="繁體中文">繁體中文（台灣）</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select>
+     <button type="button" id="language-toggle" class="quiet" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu">
+       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+       <b>语言</b><span>简体中文</span><i data-icon="down"></i>
+     </button>
+     <div id="language-menu" role="menu" hidden></div>
+    </div>
+    <div id="theme-options" role="group" aria-labelledby="theme-title">
+     <b id="theme-title">界面外观</b>
+     <div>
+      <button type="button" data-appearance-choice="system"><i data-icon="monitor"></i><span>跟随系统</span></button>
+      <button type="button" data-appearance-choice="light"><i data-icon="sun"></i><span>浅色</span></button>
+      <button type="button" data-appearance-choice="dark"><i data-icon="moon"></i><span>深色</span></button>
+     </div>
+    </div>
+    <button id="settings-icon" class="quiet" aria-haspopup="dialog" hidden><i data-icon="picture"></i><span>应用图标</span></button>
+    <button id="startup" class="quiet" title="启动设置" aria-label="启动设置"><i data-icon="power"></i><span>启动设置</span></button>
+    <button id="settings-backup" class="quiet" hidden><i data-icon="archive"></i><span>备份与恢复</span></button>
+    <button id="settings-device" class="quiet"><i data-icon="device"></i>设备详情</button>
+    <button id="settings-access" class="quiet" hidden><i data-icon="shield"></i>管理授权</button>
+     </div>
+    </div>
+  </div>
+</header>
+<section id="stage" aria-label="灯效预览">
+  <div class="stagebar">
+    <div class="device-stack"><button id="device" title="查看设备详情"><span id="light"></span><strong>ROG Strix SCAR 18</strong><small id="model">…</small><i data-icon="down"></i></button>
+    <button id="unlock" class="access" hidden><i data-icon="shield"></i><span>预览中</span></button><span id="playing-now" hidden></span></div>
+    <div class="preview-tools">
+      <span id="preview-label">实时预览</span>
+      <button id="pause" class="icon-btn" title="暂停预览" aria-label="暂停预览"><i data-icon="pause"></i></button>
+    </div>
+  </div>
+  <div id="visual">
+     <div id="zone-tip" hidden aria-hidden="true"><i></i><b></b><span></span></div>
+     <div id="deck" role="img" aria-label="枪神 18 俯视图，键盘下方是掌托和触控板。机身四边的灯带和散光均可选中。"></div>
+     <div id="lid" role="img" aria-label="背盖预览，左下为点阵，右上为徽标，下沿为底部灯带"></div>
+     <div id="wide" hidden>
+       <div class="row"><span id="map-title">点阵展开</span><div id="matrix-timer" hidden><span id="matrix-countdown"></span><button id="matrix-replay" class="quiet"><i data-icon="reset"></i><span>重播</span></button></div><span id="point-count"></span>
+         <span id="draw-hint" role="tooltip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21l5-1L21 7l-4-4L4 16zM13 7l4 4"/></svg>逐点绘制</span>
+       </div>
+       <canvas id="map" width="960" height="280" role="button" tabindex="0" aria-label="逐点绘制" aria-haspopup="dialog" aria-describedby="map-title point-count"></canvas>
+       <div id="lid-links">
+         <button id="goto-eye" data-lid-link="eye">
+           <span id="eye-caption" class="lid-caption"><i></i>徽标<span></span><code></code><small></small></span>
+           <span class="lid-action">调节徽标<i data-icon="next"></i></span>
+         </button>
+         <button id="goto-bar" data-lid-link="bar">
+           <span id="bar-caption" class="lid-caption"><i></i>灯带<span></span><code></code><small></small></span>
+           <span class="lid-action">调节灯带<i data-icon="next"></i></span>
+         </button>
+       </div>
+     </div>
+  </div>
+  <div id="strip"><div id="zones"></div><div id="brightness"></div></div>
+</section>
+<section id="editor" aria-label="灯光设置">
+ <div class="pane left">
+   <div class="row title"><h2 id="mode-title">灯效模式</h2>
+     <div id="matrix-tabs" role="group" aria-label="播放方式">
+     <button type="button" id="single-mode" aria-controls="controls"></button>
+     <button id="playlist-mode" data-mode="playlist" aria-pressed="false" aria-controls="controls" title="选择多项内容，按顺序或随机播放">
+       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V9a3 3 0 0 1 3-3h14l-3-3m0 6 3-3M21 13v2a3 3 0 0 1-3 3H4l3 3m0-6-3 3"/></svg>轮播
+     </button></div><span id="mode-tag"></span></div>
+   <div id="modes"></div>
+ </div>
+ <div class="pane right">
+   <div class="row title"><h2 id="control-title">效果参数</h2>
+     <button id="icon-follow" type="button" hidden aria-pressed="false">
+       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3A5 5 0 0 0 13 3l-1.6 1.6M14 11a5 5 0 0 0-7-.1l-3 3A5 5 0 0 0 11 21l1.6-1.6"/></svg>
+       <span>跟随文字动效</span>
+     </button>
+     <button id="local-zone" type="button" role="switch" aria-checked="false" hidden><span></span><i aria-hidden="true"></i></button>
+     <button type="button" id="queue-preview" hidden></button>
+     <button id="reset" class="quiet"><i data-icon="reset"></i>恢复默认</button>
+   </div>
+   <div id="controls"></div>
+ </div>
+</section>
+<section id="power-panel" hidden></section>
+<footer>
+  <div class="foot-note"><i data-icon="info"></i><span id="explain" role="status" aria-live="polite"></span>
+   <button id="use-scroll" hidden>改用滚动</button>
+   <button id="recheck" hidden><i data-icon="reset"></i>重新检测</button>
+   <button id="leave-scope" class="quiet" hidden></button>
+   <button id="undo-apply" class="quiet" hidden>撤销应用</button>
+   <button id="revert-rgb" class="quiet" hidden></button>
+  </div>
+  <div class="actions">
+   <button id="save" class="secondary"><i data-icon="add"></i>保存预设</button>
+   <button id="apply" class="primary" aria-describedby="explain" disabled><i data-icon="check"></i><span>应用灯效</span></button>
+  </div>
+</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="row"><h2 id="dialog-title"></h2><button id="close" class="icon-btn" title="关闭" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="dialog-body"></div>
+  <p id="dialog-error" role="alert" hidden></p>
+  <div class="actions" id="dialog-actions"></div>
+</dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<noscript>请使用启动脚本打开 ROG 控制中心。</noscript>
+</body></html>

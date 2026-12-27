@@ -1,0 +1,23 @@
+version = 1
+
+# Keep the files authenticated by existing installations byte-for-byte stable.
+[[annotations]]
+path = [
+  "*.py", "*.css", "*.md", "*.sh", ".gitignore", "index.html", "rog.svg",
+  "packaging/*", "tests/*.py", "tools/*.py", ".github/VULNERABILITY_REPORT.yml",
+  "art.js", "bands.js", "deck.js", "dials.js", "firmware.js", "gravity.js",
+  "guide.js", "locale.js", "pixels.js", "power.js", "queue.js", "scenes.js",
+  "settings.js", "signage.js", "studio.js", "taiwan.js", "ui.js",
+]
+SPDX-FileCopyrightText = "2026 ROG Linux Control Center contributors"
+SPDX-License-Identifier = "GPL-3.0-only"
+
+[[annotations]]
+path = ["lid-logo.svg"]
+SPDX-FileCopyrightText = "asusctl contributors, see THIRD_PARTY.md"
+SPDX-License-Identifier = "MPL-2.0"
+
+[[annotations]]
+path = ["pixel-font.js", "PIXEL-FONTS-OFL.txt"]
+SPDX-FileCopyrightText = "2022 TakWolf and the contributors listed in PIXEL-FONTS-OFL.txt"
+SPDX-License-Identifier = "OFL-1.1"

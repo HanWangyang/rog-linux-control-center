@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policyconfig>
+  <vendor>ROG Linux Control Center</vendor>
+  <action id="local.rog.lighting.account">
+    <description>Remember lighting access for this local account</description>
+    <description xml:lang="zh_CN">为当前本机账户启用免密灯控</description>
+    <description xml:lang="ja">このローカルアカウントのライト操作を許可</description>
+    <message>Allow this account to control ROG lighting without a password on the active local desktop, including after restarts?</message>
+    <message xml:lang="zh_CN">允许此账户在本机活动桌面免密控制 ROG 灯光吗？重启后仍然有效。</message>
+    <message xml:lang="ja">このアカウントに、使用中のローカルデスクトップでパスワードなしの ROG ライト操作を許可しますか？再起動後も有効です。</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/opt/rog-lighting/account-lights</annotate>
+  </action>
+  <action id="local.rog.lighting.automatic">
+    <description>Open ROG lighting for a previously authorized account</description>
+    <description xml:lang="zh_CN">使用已授权账户连接 ROG 灯光</description>
+    <description xml:lang="ja">許可済みのアカウントで ROG ライトに接続</description>
+    <message>ROG lighting access requires a previously authorized local account.</message>
+    <message xml:lang="zh_CN">免密灯控要求已授权的本机账户。</message>
+    <message xml:lang="ja">許可済みのローカルアカウントが必要です。</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>no</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/opt/rog-lighting/automatic-lights</annotate>
+  </action>
+  <action id="local.rog.lighting.forget">
+    <description>Revoke password-free lighting access for this account</description>
+    <description xml:lang="zh_CN">撤销当前账户的免密灯控授权</description>
+    <description xml:lang="ja">このアカウントのライト操作の許可を取り消す</description>
+    <message>Remove this account's permission to control ROG lighting without a password?</message>
+    <message xml:lang="zh_CN">撤销此账户免密控制 ROG 灯光的权限吗？</message>
+    <message xml:lang="ja">このアカウントのパスワードなしの ROG ライト操作の許可を取り消しますか？</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/opt/rog-lighting/forget-lights</annotate>
+  </action>
+</policyconfig>

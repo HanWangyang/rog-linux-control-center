@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+case "$1" in
+    configure|abort-upgrade|abort-remove|abort-deconfigure)
+        (cd / && sha256sum --strict --check --status opt/rog-lighting/SHA256SUMS)
+        /usr/sbin/apparmor_parser -K -r /etc/apparmor.d/local.rog.Lighting
+        ;;
+esac

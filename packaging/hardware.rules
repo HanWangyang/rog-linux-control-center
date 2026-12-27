@@ -1,0 +1,8 @@
+// This packaged rule is bound to one local account. The binary checks the UID too.
+polkit.addRule(function(action, subject) {
+    if (action.id !== "local.rog.lighting.hardware") return;
+    if (subject.user === @ACCOUNT@ && subject.active && subject.local &&
+        action.lookup("program") === "/usr/lib/rog-lighting-access/open-lights" &&
+        action.lookup("user") === "root") return polkit.Result.YES;
+    return polkit.Result.NO;
+});

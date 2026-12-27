@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policyconfig>
+  <vendor>ROG Linux Control Center (local)</vendor>
+  <action id="local.rog.lighting.hardware">
+    <description>Open the fixed G835LW RGB and AniMe lighting controller</description>
+    <description xml:lang="zh_CN">打开 G835LW 灯光控制器</description>
+    <message>Access to the G835LW lighting controller requires the configured local desktop user.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>no</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/rog-lighting-access/open-lights</annotate>
+  </action>
+</policyconfig>

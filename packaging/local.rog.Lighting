@@ -1,0 +1,6 @@
+# Ubuntu 24.04: allow WebKitGTK to construct the application's sandbox.
+abi <abi/4.0>,
+
+profile local.rog.Lighting /opt/rog-lighting/roglighting flags=(unconfined) {
+  userns,
+}
