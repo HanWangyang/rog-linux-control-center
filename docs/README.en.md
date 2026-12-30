@@ -129,6 +129,8 @@ Choose separate actions for AC and battery. For example, closing the lid while p
 
 ## Project
 
+<a href="https://github.com/HanWangyang"><img src="https://avatars.githubusercontent.com/u/28434250?v=4" width="40" height="40" align="middle" alt="" />　<strong>HanWangyang</strong></a> · Author and maintainer
+
 [Release notes](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0) · [Source ZIP](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.zip) · [Build](INSTALL.md#build) · [Upgrade](INSTALL.md#upgrade) · [Uninstall](INSTALL.md#uninstall) · [Contribute](../CONTRIBUTING.md) · [Report a vulnerability privately](../SECURITY.md)
 
 ROG Linux Control Center is an independent community project with no affiliation with or endorsement from ASUS. Original project code is licensed under [GPL-3.0-only](../LICENSE). The device illustration and pixel fonts retain their own notices. Trademarks belong to their owners. [Copyright](COPYRIGHT.md) · [Third-party credits](THIRD_PARTY.md)

@@ -129,6 +129,8 @@ python3 /opt/rog-lighting/live.py text '开会中' --motion sand --ttl 30
 
 ## 项目资料
 
+<a href="https://github.com/HanWangyang"><img src="https://avatars.githubusercontent.com/u/28434250?v=4" width="40" height="40" align="middle" alt="" />　<strong>HanWangyang</strong></a> · 项目作者与维护者
+
 [发布说明](https://github.com/HanWangyang/rog-linux-control-center/releases/tag/v1.25.0) · [源码 ZIP](https://github.com/HanWangyang/rog-linux-control-center/releases/download/v1.25.0/rog-linux-control-center-1.25.0.zip) · [源码构建](docs/INSTALL.zh-CN.md#build) · [升级](docs/INSTALL.zh-CN.md#upgrade) · [卸载](docs/INSTALL.zh-CN.md#uninstall) · [参与开发](CONTRIBUTING.md) · [私下报告安全问题](SECURITY.md)
 
 ROG Linux Control Center 由社区独立开发，与华硕无隶属关系，未获官方背书。原创代码采用 [GPL-3.0-only](LICENSE)。设备示意图和点阵字库保留各自的许可声明，商标归相应权利人所有。[版权与许可](docs/COPYRIGHT.md) · [第三方来源](docs/THIRD_PARTY.md)
